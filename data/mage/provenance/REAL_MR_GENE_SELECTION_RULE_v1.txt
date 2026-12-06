@@ -1,0 +1,72 @@
+FedIV real multi-instrument MR gene selection
+==============================================
+
+Purpose
+-------
+Select one MAGE eGene for a real multi-instrument federated
+exposure-side Mendelian-randomization analysis.
+
+This rule is frozen before inspecting any disease-outcome GWAS
+association for candidate instruments.
+
+Exposure-side gene eligibility
+-------------------------------
+1. Autosomal gene (chr1-chr22).
+2. MAGE is_eGene == True.
+3. At least one MAGE fine-mapped credible set.
+4. At least 20 significant MAGE cis associations.
+5. EIF2S1 is excluded because it is already the frozen
+   association/privacy development benchmark.
+
+Candidate screening order
+-------------------------
+Genes are screened deterministically using exposure-side MAGE
+information only.
+
+Priority:
+  A. finemappedCredibleSets >= 3
+  B. finemappedCredibleSets == 2
+  C. finemappedCredibleSets == 1
+
+Within priority groups, order by:
+  1. finemappedCredibleSets descending
+  2. significantAssocs descending
+  3. variantsTested descending
+  4. geneSymbol ascending
+  5. ensemblID ascending
+
+No outcome GWAS effect estimate, outcome p-value, MR estimate,
+or downstream MR diagnostic may influence this ordering.
+
+Final gene success criterion
+----------------------------
+For each candidate in the frozen order:
+
+1. Construct the GRCh38 TSS +/- 1 Mb cis region.
+2. Use the frozen 729-person MAGE/1000G analysis cohort.
+3. Apply genotype QC:
+      MAF >= 0.01
+      genotype missingness <= 0.02
+4. Estimate exposure associations using:
+      expression ~ 1 + ALT-dosage genotype + sex + PC1-PC5
+5. Compute:
+      F = (beta_G / SE_G)^2
+6. Retain SNPs with F > 10.
+7. Greedily LD prune at r^2 < 0.001.
+8. Rank strong SNPs by F descending, with genomic position
+   and SNP ID as deterministic tie-breakers.
+
+The first candidate gene with at least THREE retained
+F>10, r^2<0.001 cis instruments becomes the selected
+real multi-instrument MR exposure.
+
+A qualifying gene may not be skipped because another candidate
+has a more significant or attractive downstream MR result.
+
+The gene and instrument list must be frozen before outcome lookup.
+
+Genome build
+------------
+MAGE exposure data: GRCh38.
+
+The previously frozen Huber privacy parameters remain unchanged.

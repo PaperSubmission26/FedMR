@@ -1,0 +1,19 @@
+FedIV selected-instrument Huber privacy analysis
+===============================================
+
+geneSymbol: ACOT1
+ensemblID: ENSG00000184227.8
+n: 729
+panel_size: 3
+tau: 0.25
+lambda: 0.01
+Cx: 1.7888543819998317
+delta_total: 1e-06
+epsilon_grid: 0.5,1.0,2.0,5.0,10.0
+adjacency: fixed-size replace-one record-level
+release: one joint three-coordinate coefficient vector
+joint sensitivity: conservative bound including optimizer error
+random draws released in this utility analysis: no
+instrument selection inside DP boundary: no
+outcome data consulted: no
+federated Huber transcript privacy: requires trusted coordinator or secure aggregation/computation

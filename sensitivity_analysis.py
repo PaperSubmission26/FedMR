@@ -492,7 +492,7 @@ def print_sensitivity_reports(
 
 
 if __name__ == "__main__":
-    from data_simulator import simulate_all_sites
+    from synthetic.data_simulator import simulate_all_sites
     from federated_aggregator import aggregate_sites_with_se
 
     panel, exposure_sites, outcome_sites = simulate_all_sites()
@@ -507,3 +507,47 @@ if __name__ == "__main__":
     cross_report = compare_estimators(global_exposure, global_outcome)
 
     print_sensitivity_reports(egger_report, i2_report, loo_report, weak_excl_report, cross_report)
+
+
+def leave_one_site_out_ivw(exposure_sites, outcome_sites):
+    """Assess IVW sensitivity to individual site exclusion."""
+    from federated_aggregator import aggregate_sites_with_se
+
+    exposure_sites = list(exposure_sites)
+    outcome_sites = list(outcome_sites)
+
+    global_exp = aggregate_sites_with_se(exposure_sites)
+    global_out = aggregate_sites_with_se(outcome_sites)
+
+    def estimate(exp, out):
+        _validate_exposure_outcome_pair(exp, out)
+        return ivw(exp.beta, exp.se, out.beta, out.se)
+
+    full = estimate(global_exp, global_out)
+    results = []
+
+    for role, sites in [
+        ("exposure", exposure_sites),
+        ("outcome", outcome_sites),
+    ]:
+        if len(sites) < 2:
+            continue
+
+        for i, site in enumerate(sites):
+            remaining = sites[:i] + sites[i + 1:]
+            reduced = aggregate_sites_with_se(remaining)
+
+            if role == "exposure":
+                result = estimate(reduced, global_out)
+            else:
+                result = estimate(global_exp, reduced)
+
+            results.append({
+                "role": role,
+                "excluded_site": site.site_name,
+                "estimate": result.estimate,
+                "se": result.se,
+                "change": result.estimate - full.estimate,
+            })
+
+    return full, results

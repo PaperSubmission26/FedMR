@@ -1,0 +1,67 @@
+FedIV real MR outcome selection
+===============================
+
+Freeze date:
+2026-08-19
+
+Selected exposure:
+ACOT1 (ENSG00000184227.8)
+
+Primary outcome:
+Triglycerides.
+
+Rationale:
+ACOT1 was selected independently from outcome information.
+After the exposure gene and three-instrument panel were frozen,
+triglycerides were selected as a biologically proximal lipid outcome
+because ACOT1 is an acyl-CoA thioesterase involved in fatty-acid
+metabolism.
+
+Outcome GWAS:
+Graham et al. 2021
+"The power of genetic diversity in genome-wide association studies
+of lipids"
+
+Resource:
+Global Lipids Genetics Consortium 2021 multi-ancestry
+trans-ancestry meta-analysis.
+
+Ancestry groups:
+African/African-American
+East Asian
+European
+Hispanic
+South Asian
+
+Selected file:
+with_BF_meta-analysis_AFR_EAS_EUR_HIS_SAS_logTG_INV_ALL_with_N_1.gz
+
+Reason for using the full trans-ancestry file:
+1. The exposure analysis is multi-ancestry.
+2. The trans-ancestry outcome includes five broad ancestry groups.
+3. The full file maximizes available outcome information.
+4. No instrument-specific outcome beta, standard error, p-value,
+   or MR estimate was consulted before this choice.
+
+Outcome effect:
+METAL_Effect.
+
+Outcome standard error:
+METAL_StdErr.
+
+Outcome effect allele:
+ALT in the GLGC file.
+
+Genome build:
+GLGC coordinates are GRCh37.
+MAGE exposure coordinates are GRCh38.
+
+Harmonization rule:
+1. Map each frozen exposure coordinate from GRCh38 to GRCh37.
+2. Verify REF/ALT alleles at the mapped coordinate.
+3. Orient METAL_Effect to the frozen MAGE ALT-dosage effect allele.
+4. Do not use outcome significance to retain/drop an instrument.
+5. Do not replace the selected outcome because the MR estimate is
+   null, weak, or otherwise unattractive.
+
+Instrument selection is outside the differential-privacy boundary.

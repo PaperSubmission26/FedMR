@@ -1,95 +1,87 @@
-
-# Python
+# Python caches and build files
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
+build/
+dist/
 
-# Virtual environments
-.venv/
-
-venv/
-env/
-ENV/
-
-# Environment and secrets
-.env
-.env.*
-!.env.example
-
-# Testing and coverage
+# Testing
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
-.coverage.*
 htmlcov/
-.tox/
 
-# Jupyter
-.ipynb_checkpoints/
+# Virtual environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
 
-# IDEs and OS files
-.idea/
+# R temporary files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# IDE and operating system files
 .vscode/
-*.swp
-*.swo
+.idea/
+.ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+*.swp
 
-# Logs and local databases
+# Large genomic files
+*.vcf
+*.vcf.gz
+*.bcf
+*.bam
+*.bai
+*.cram
+*.tbi
+*.csi
+*.bed
+*.bed.gz
+*.bim
+*.fam
+*.npz
+*.npy
+
+# Local genomic datasets and intermediate data
+/data/*
+
+# Dataset provenance
+!/data/mage/
+/data/mage/*
+!/data/mage/provenance/
+/data/mage/provenance/MAGE_repository/
+/data/mage/provenance/*.json
+
+!/data/outcome_gwas/
+/data/outcome_gwas/*
+!/data/outcome_gwas/glgc_2021/
+/data/outcome_gwas/glgc_2021/*
+!/data/outcome_gwas/glgc_2021/*README*
+
+# Research outputs excluded until disclosure review
+/results/
+
+# Historical archives
+/archive/
+/FedIV_private_archive/
+
+# Temporary files
 *.log
-*.sqlite3
-*.db
+*.tmp
+*.tar.gz
+*.zip
+file_structure.txt
+FedMR_cleanup_audit.txt
 
-# Large genomic reference files
-*.vcf
-*.vcf.gz
-*.tbi
-*.bcf
-*.bam
-*.bai
-*.cram
-
-# Private individual-level data
-FedIV_private_archive/
-real_individual_data/
-
-# Generated data and results
-data/
-results/
-
-
-# Genomic reference files
-*.vcf
-*.vcf.gz
-*.tbi
-*.bcf
-*.bam
-*.bai
-*.cram
-
-# Private data
-FedIV_private_archive/
-real_individual_data/
-
-# Generated data and results
-data/
-results/
+# Generated manuscript manifests
+/manuscript_manifest.xlsx
+/manuscript_manifest.tsv
+/manuscript_sha256.tsv

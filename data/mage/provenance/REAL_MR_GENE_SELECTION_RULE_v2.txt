@@ -1,0 +1,103 @@
+FedIV real multi-instrument MR gene selection — refined rule
+=============================================================
+
+Purpose
+-------
+Select one interpretable MAGE protein-coding eGene for a real
+multi-instrument federated exposure-side Mendelian-randomization
+analysis.
+
+This rule is frozen before inspecting any disease-outcome GWAS
+association for candidate instruments.
+
+Relationship to version 1
+-------------------------
+Version 1 generated a broad exposure-only candidate ranking from
+MAGE gene-level eQTL information.
+
+Inspection of that ranking showed that many top-ranked candidates
+were HLA/MHC genes, pseudogenes, duplicated loci, or noncoding loci.
+
+The MAGE eQTL summary does not contain gene-biotype information.
+
+Therefore, before genotype/F-statistic/LD screening and before any
+outcome lookup, version 2 adds two deterministic annotation-based
+eligibility restrictions:
+
+1. Ensembl gene biotype must be protein_coding.
+2. The gene's MAGE-defined TSS +/- 1 Mb cis window must not
+   intersect the Genome Reference Consortium GRCh38 MHC interval:
+
+      chr6:28,510,120-33,480,577
+
+The original version-1 rule, output table, and checksums are retained
+unchanged for provenance.
+
+Exposure-side eligibility
+-------------------------
+1. Autosomal gene (chr1-chr22).
+2. MAGE is_eGene == True.
+3. At least one MAGE fine-mapped credible set.
+4. At least 20 significant MAGE cis associations.
+5. EIF2S1 excluded because it is the frozen association/privacy
+   development benchmark.
+6. Ensembl biotype == protein_coding.
+7. Ensembl assembly annotation == GRCh38.
+8. MAGE TSS +/- 1 Mb cis interval must not intersect the
+   GRCh38 MHC interval above.
+
+Candidate screening order
+-------------------------
+Among eligible genes:
+
+Priority:
+  A. finemappedCredibleSets >= 3
+  B. finemappedCredibleSets == 2
+  C. finemappedCredibleSets == 1
+
+Within priority groups:
+  1. finemappedCredibleSets descending
+  2. significantAssocs descending
+  3. variantsTested descending
+  4. geneSymbol ascending
+  5. ensemblID ascending
+
+Current Ensembl annotation is used only to determine gene biotype
+and assembly. The MAGE expression BED remains the source of the
+analysis TSS and cis-window coordinates.
+
+No outcome GWAS effect estimate, outcome p-value, MR estimate,
+or downstream MR diagnostic may influence gene ordering.
+
+Final gene success criterion
+----------------------------
+Candidates are subsequently tested in this frozen order.
+
+For each candidate:
+
+1. Construct MAGE TSS +/- 1 Mb GRCh38 cis region.
+2. Use the frozen 729-person MAGE/1000G cohort.
+3. Apply:
+      MAF >= 0.01
+      genotype missingness <= 0.02
+4. Estimate:
+      expression ~ 1 + ALT-dosage genotype + sex + PC1-PC5
+5. Calculate:
+      F = (beta_G / SE_G)^2
+6. Retain F > 10.
+7. Greedily LD prune at r^2 < 0.001.
+8. Rank strong SNPs by F descending, then genomic position,
+   then SNP ID.
+
+The FIRST candidate producing at least THREE retained
+F>10, r^2<0.001 cis instruments becomes the selected exposure.
+
+A qualifying candidate may not be skipped because another gene
+has a more attractive outcome association or MR result.
+
+The gene and final instrument list must be frozen before
+disease-outcome lookup.
+
+Genome build
+------------
+MAGE exposure: GRCh38.

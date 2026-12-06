@@ -1,0 +1,31 @@
+FedIV external MR software cross-check
+
+Purpose:
+Independent implementation QA of the frozen ACOT1 -> transformed triglyceride
+three-instrument IVW analysis.
+
+External software:
+R package MendelianRandomization version 0.10.0
+
+Model:
+Multiplicative random-effects IVW
+Simple/first-order weights
+Normal 95% confidence interval
+
+Input:
+results/real_federated/paper_real_mr/Table_real_mr_analysis_input.tsv
+
+FedIV versus external result:
+Estimate: 0.00623707658968
+SE:       0.00222590732123
+95% CI:   0.00187437840714 to 0.01059977477221
+P-value:  0.00507809136584
+Q:        3.00023087776235
+
+All compared values agreed within tolerance 1e-10.
+Maximum observed absolute difference was below 5e-16.
+
+Interpretation:
+PASS. The frozen FedIV IVW implementation is independently reproduced by
+MendelianRandomization. This was an implementation QA check only; no method,
+instrument, exposure, or outcome selection was changed.

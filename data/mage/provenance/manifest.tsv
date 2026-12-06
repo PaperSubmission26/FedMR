@@ -1,0 +1,7 @@
+resource	filename	source_url	release_version	download_date	md5	sha256	genome_build	notes
+MAGE_code	MAGE_repository	https://github.com/mccoy-lab/MAGE	git-main@f929fb5106055a124c0d18e6431829d428717452	2026-08-12	NA	NA	NA	Official MAGE analysis code and documentation
+MAGE_processed_data	MAGE.v1.0.data.zip	https://zenodo.org/records/10535719	v1.0	2026-08-13	9b32d1e24aa883b3dc57359598420203	84a7db89e4aef793fc72ad6dff9710722bc36b5b3dac6b6de550e8bdd526aa1f	GRCh38	Official MAGE processed-data archive; Zenodo release has known HG00237/NA11919 sample-swap issue
+MAGE_metadata	sample.metadata.MAGE.v1.0.txt	Zenodo:10535719	v1.0	2026-08-13	NA	d3729189a1443e0b6e09caf6a13c3edaa4ff1a3bb552e147af4ffd385559c1e6	NA	731-sample metadata; HG00237/NA11919 exclusion documented
+MAGE_expression	inverse_normal_TMM.filtered.TSS.MAGE.v1.0.bed.gz	Zenodo:10535719	v1.0	2026-08-13	NA	388e92200d1a7dd1bef24ef8b2e12b63f1558d7e72629f3f514def90df61209f	GRCh38_TSS	Inverse-normal TMM expression used for MAGE eQTL mapping
+MAGE_eqtl_covariates	eQTL_covariates.tab.gz	Zenodo:10535719	v1.0	2026-08-13	NA	c36e18f1068dc0497f64401737babdc3f170f93480de01aad8a1786a9f19748e	NA	sex + 5 genotype PCs + 60 PEER factors
+MAGE_eqtl_summary	eQTL_summary.MAGE.v1.0.txt.gz	Zenodo:10535719	v1.0	2026-08-13	NA	3597db30f22e262c755c7dfb687faa2def0e7045a0b0163db18d4c7b8099e110	GRCh38	eQTL summary used only for exposure-side benchmark-gene selection

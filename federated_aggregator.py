@@ -33,7 +33,7 @@ count) — so this must be checked before aggregation, not caught later.
 from dataclasses import dataclass
 import numpy as np
 
-from data_simulator import SiteSufficientStats
+from synthetic.data_simulator import SiteSufficientStats
 
 
 @dataclass
@@ -185,7 +185,7 @@ def aggregate_sites_with_se(sites: list[SiteSufficientStats]) -> GlobalAssociati
 
 
 if __name__ == "__main__":
-    from data_simulator import simulate_all_sites
+    from synthetic.data_simulator import simulate_all_sites
 
     panel, exp_sites, out_sites = simulate_all_sites()
 

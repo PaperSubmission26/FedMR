@@ -1,0 +1,16 @@
+name: fedmr
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10.14
+  - numpy=2.2.6
+  - scipy=1.15.3
+  - pandas=2.3.3
+  - matplotlib=3.10.8
+  - scikit-learn=1.7.2
+  - pytest=9.1.1
+  - pysam=0.24.0
+  - bcftools
+  - r-base=4.4.1
+  - r-remotes

@@ -1,0 +1,4 @@
+d3729189a1443e0b6e09caf6a13c3edaa4ff1a3bb552e147af4ffd385559c1e6  raw_metadata/sample.metadata.MAGE.v1.0.txt
+388e92200d1a7dd1bef24ef8b2e12b63f1558d7e72629f3f514def90df61209f  expression/inverse_normal_TMM.filtered.TSS.MAGE.v1.0.bed.gz
+c36e18f1068dc0497f64401737babdc3f170f93480de01aad8a1786a9f19748e  genotype_pcs/eQTL_covariates.tab.gz
+3597db30f22e262c755c7dfb687faa2def0e7045a0b0163db18d4c7b8099e110  derived/eQTL_summary.MAGE.v1.0.txt.gz

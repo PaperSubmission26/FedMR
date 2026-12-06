@@ -178,11 +178,11 @@ def mr_egger(
     se_intercept = np.sqrt(cov[0, 0])
     se_slope = np.sqrt(cov[1, 1])
 
-    z_slope = slope / se_slope
-    p_slope = _p_value_from_z(z_slope)
+    t_slope = slope / se_slope
+    p_slope = 2 * stats.t.sf(abs(t_slope), df=dof)
 
-    z_intercept = intercept / se_intercept
-    p_intercept = _p_value_from_z(z_intercept)
+    t_intercept = intercept / se_intercept
+    p_intercept = 2 * stats.t.sf(abs(t_intercept), df=dof)
 
     return MRResult(
         method="MR-Egger",
@@ -274,7 +274,7 @@ def _weighted_median_value(values: np.ndarray, weights: np.ndarray) -> float:
 
 
 if __name__ == "__main__":
-    from data_simulator import simulate_all_sites
+    from synthetic.data_simulator import simulate_all_sites
     from federated_aggregator import aggregate_sites_with_se
 
     panel, exp_sites, out_sites = simulate_all_sites()

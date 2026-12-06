@@ -1,0 +1,116 @@
+Archive:  MAGE.v1.0.data.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2024-04-13 18:35   MAGE.v1.0.data/
+     1682  2024-04-14 04:03   MAGE.v1.0.data/README
+        0  2024-04-14 02:34   MAGE.v1.0.data/colocalization_results/
+     6827  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.sQTL_colocalization.moderate_results.MAGE.v1.0.txt.gz
+     8472  2024-04-14 03:33   MAGE.v1.0.data/colocalization_results/README
+    41721  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.eQTL_colocalization.moderate_eQTL_CS.MAGE.v1.0.txt.gz
+    33774  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.eQTL_colocalization.moderate_GWAS_CS.MAGE.v1.0.txt.gz
+    29035  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.sQTL_colocalization.moderate_GWAS_CS.MAGE.v1.0.txt.gz
+     5691  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.eQTL_colocalization.moderate_results.MAGE.v1.0.txt.gz
+    73012  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.sQTL_colocalization.moderate_sQTL_CS.MAGE.v1.0.txt.gz
+    11555  2024-04-12 02:29   MAGE.v1.0.data/colocalization_results/PAGE.sentinel_variants.txt.gz
+        0  2024-04-13 21:01   MAGE.v1.0.data/global_trend_results/
+     1056  2024-04-13 21:16   MAGE.v1.0.data/global_trend_results/README
+        0  2024-04-13 21:41   MAGE.v1.0.data/global_trend_results/global_splicing_trends/
+     5663  2024-04-14 01:03   MAGE.v1.0.data/global_trend_results/global_splicing_trends/README
+  1805203  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/splicing_cluster.pop_contGroup_PVE.MAGE.v1.0.txt.gz
+230114837  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/leafcutterRatios.filtered.MAGE.v1.0.txt.gz
+    17537  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/splicing_cluster.pop_contGroup_PVE.permutation_means.MAGE.v1.0.txt.gz
+  7292883  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/splicing_cluster.pop_variance.MAGE.v1.0.txt.gz
+  1516526  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/splicing_cluster.contGroup_variance.MAGE.v1.0.txt.gz
+  1606815  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/clusters_to_genes.txt
+  1180590  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_splicing_trends/splicing_cluster.replicate_PVE.MAGE.v1.0.txt.gz
+        0  2024-04-13 23:24   MAGE.v1.0.data/global_trend_results/global_expression_trends/
+  3836866  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/PVE_regressions.csv
+     7566  2024-04-14 01:00   MAGE.v1.0.data/global_trend_results/global_expression_trends/README
+  3100939  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/Replicate_ANOVA.csv
+  2486104  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/Finemapped_Fst.csv
+  4299269  2024-04-14 00:55   MAGE.v1.0.data/global_trend_results/global_expression_trends/contGroup_variance.csv
+    42767  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/PVE_permutations.csv
+795836490  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/expression.vst.csv
+ 24472775  2024-04-14 00:55   MAGE.v1.0.data/global_trend_results/global_expression_trends/pop_variance.csv
+741060862  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/expression.mu.csv
+113028202  2024-04-12 02:29   MAGE.v1.0.data/global_trend_results/global_expression_trends/expression.counts.csv
+        0  2024-04-13 22:23   MAGE.v1.0.data/QTL_results/
+      468  2024-04-13 23:20   MAGE.v1.0.data/QTL_results/README
+        0  2024-04-13 23:34   MAGE.v1.0.data/QTL_results/eQTL_results/
+   283864  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_summary.MAGE.v1.0.txt.gz
+     3878  2024-04-14 04:09   MAGE.v1.0.data/QTL_results/eQTL_results/README
+        0  2024-04-14 01:26   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/
+   793433  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/eQTL_FastQTL_results.nominal_pass.significantAssociations.MAGE.v1.0.txt.gz.tbi
+     4722  2024-04-14 02:23   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/README
+4687397218  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/eQTL_FastQTL_results.nominal_pass.allAssociations.MAGE.v1.0.txt.gz
+  1725994  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/eQTL_FastQTL_results.permutation_pass.MAGE.v1.0.txt.gz
+ 94646343  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/eQTL_FastQTL_results.nominal_pass.significantAssociations.MAGE.v1.0.txt.gz
+   179883  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/eQTL_FastQTL_results.permutation_pass.MAGE.v1.0.txt.gz.tbi
+  2252216  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_nominal_results/eQTL_FastQTL_results.nominal_pass.allAssociations.MAGE.v1.0.txt.gz.tbi
+   414638  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_filteredGenes.MAGE.v1.0.txt.gz
+    63642  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_filteredGenes.MAGE.v1.0.txt.gz.tbi
+        0  2024-04-14 04:04   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/
+ 49334484  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/inverse_normal_TMM.filtered.TSS.MAGE.v1.0.bed.gz
+     1656  2024-04-14 04:08   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/README
+   180700  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/raw_pseudocounts.filtered.TSS.MAGE.v1.0.bed.gz.tbi
+   184413  2024-04-14 04:04   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/eQTL_covariates.tab.gz
+108147579  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/logged_DESeq2_normalized_pseudocounts.filtered.TSS.MAGE.v1.0.bed.gz
+111647128  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/TMM.filtered.TSS.MAGE.v1.0.bed.gz
+ 40026271  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/raw_pseudocounts.filtered.TSS.MAGE.v1.0.bed.gz
+   188344  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/TMM.filtered.TSS.MAGE.v1.0.bed.gz.tbi
+   187379  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/logged_DESeq2_normalized_pseudocounts.filtered.TSS.MAGE.v1.0.bed.gz.tbi
+   184338  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/expression_quants/inverse_normal_TMM.filtered.TSS.MAGE.v1.0.bed.gz.tbi
+        0  2024-04-14 01:34   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/
+  4340911  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.significantAssociations.MAGE.v1.0.txt.gz
+     5210  2024-04-14 03:23   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/README
+   277087  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.significantAssociations.MAGE.v1.0.txt.gz.tbi
+   529257  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.credibleSet_summary.MAGE.v1.0.txt.gz
+  1338717  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.leadVariant_aFCn.MAGE.v1.0.txt.gz
+   129840  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.leadVariant_aFCn.MAGE.v1.0.txt.gz.tbi
+  2023827  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.allAssociations.MAGE.v1.0.txt.gz.tbi
+2085562455  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/eQTL_results/eQTL_finemapping_results/eQTL_finemapping.allAssociations.MAGE.v1.0.txt.gz
+        0  2024-04-14 01:43   MAGE.v1.0.data/QTL_results/sQTL_results/
+     4136  2024-04-14 04:09   MAGE.v1.0.data/QTL_results/sQTL_results/README
+        0  2024-04-14 02:15   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/
+  2336709  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/sQTL_FastQTL_results.nominal_pass.allAssociations.MAGE.v1.0.txt.gz.tbi
+     5450  2024-04-14 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/README
+128692332  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/sQTL_FastQTL_results.nominal_pass.significantAssociations.MAGE.v1.0.txt.gz
+   669663  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/sQTL_FastQTL_results.nominal_pass.significantAssociations.MAGE.v1.0.txt.gz.tbi
+   128140  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/sQTL_FastQTL_results.permutation_pass.MAGE.v1.0.txt.gz.tbi
+  1293653  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/sQTL_FastQTL_results.permutation_pass.MAGE.v1.0.txt.gz
+35200042363  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_nominal_results/sQTL_FastQTL_results.nominal_pass.allAssociations.MAGE.v1.0.txt.gz
+        0  2024-04-14 04:08   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_quants/
+1071219092  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_quants/leafcutterRatios.normed.genes.filtered.bed.gz
+     1586  2024-04-14 04:08   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_quants/README
+ 11507459  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_quants/leafcutterRatios.normed.genes.filtered.phenotype_groups.txt
+    59037  2024-04-14 04:07   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_quants/sQTL_covariates.tab.gz
+   171282  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_quants/leafcutterRatios.normed.genes.filtered.bed.gz.tbi
+    45352  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_filteredGenes.MAGE.v1.0.txt.gz.tbi
+   213873  2024-04-12 02:29   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_summary.MAGE.v1.0.txt.gz
+   253154  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/splicing_filteredGenes.MAGE.v1.0.txt.gz
+        0  2024-04-14 02:25   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/
+  9683965  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.introns.significantAssociations.MAGE.v1.0.txt.gz
+   280491  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.introns.significantAssociations.MAGE.v1.0.txt.gz.tbi
+     6441  2024-04-14 04:02   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/README
+  5597887  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.geneMerged.significantAssociations.MAGE.v1.0.txt.gz
+15463511617  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.introns.allAssociations.MAGE.v1.0.txt.gz
+   277816  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.geneMerged.significantAssociations.MAGE.v1.0.txt.gz.tbi
+   912898  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.geneMerged.leadVariant.MAGE.v1.0.txt.gz
+   110998  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.geneMerged.leadVariant.MAGE.v1.0.txt.gz.tbi
+  2181692  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.introns.allAssociations.MAGE.v1.0.txt.gz.tbi
+  1113526  2024-04-12 02:30   MAGE.v1.0.data/QTL_results/sQTL_results/sQTL_finemapping_results/sQTL_finemapping.introns.credibleSet_summary.MAGE.v1.0.txt.gz
+        0  2024-04-13 19:45   MAGE.v1.0.data/dataset_comparison/
+     1634  2024-04-14 03:39   MAGE.v1.0.data/dataset_comparison/README
+   205126  2024-04-12 02:30   MAGE.v1.0.data/dataset_comparison/MAGE_Geuvadis_GTEx_AFGR.top_PCs.txt.gz
+        0  2024-04-13 19:21   MAGE.v1.0.data/sample_library_info/
+     1582  2024-04-13 20:56   MAGE.v1.0.data/sample_library_info/README
+    58645  2024-04-12 02:30   MAGE.v1.0.data/sample_library_info/sample.metadata.MAGE.v1.0.txt
+    62631  2024-04-12 02:30   MAGE.v1.0.data/sample_library_info/sequencing_library.metadata.MAGE.v1.0.txt
+        0  2024-04-14 03:33   MAGE.v1.0.data/QTL_functional_annotation/
+     2962  2024-04-14 04:02   MAGE.v1.0.data/QTL_functional_annotation/README
+   121679  2024-04-12 02:30   MAGE.v1.0.data/QTL_functional_annotation/eQTL_leadVariant.roadmap_15state_chromHMM_annotation.GM12878.MAGE.v1.0.txt.gz.tbi
+   104622  2024-04-12 02:30   MAGE.v1.0.data/QTL_functional_annotation/sQTL_geneMerged_leadVariant.VEP_LOFTEE_annotation.MAGE.v1.0.txt.gz.tbi
+   359124  2024-04-12 02:30   MAGE.v1.0.data/QTL_functional_annotation/sQTL_geneMerged_leadVariant.VEP_LOFTEE_annotation.MAGE.v1.0.txt.gz
+   507325  2024-04-12 02:30   MAGE.v1.0.data/QTL_functional_annotation/eQTL_leadVariant.roadmap_15state_chromHMM_annotation.GM12878.MAGE.v1.0.txt.gz
+---------                     -------
+61025726556                     111 files

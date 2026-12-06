@@ -144,7 +144,7 @@ def print_report(report: InstrumentStrengthReport) -> None:
 
 
 if __name__ == "__main__":
-    from data_simulator import simulate_all_sites
+    from synthetic.data_simulator import simulate_all_sites
     from federated_aggregator import aggregate_sites_with_se
 
     panel, exposure_sites, outcome_sites = simulate_all_sites()

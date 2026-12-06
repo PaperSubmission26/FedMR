@@ -1,0 +1,18 @@
+FedIV selected real MR exposure
+===============================
+
+geneSymbol: ACOT1
+ensemblID: ENSG00000184227.8
+candidate_rank: 2
+selection_status: first qualifying candidate
+n_instruments: 3
+instrument_rule: F>10 and greedy r2<0.001
+outcome_data_consulted_before_freeze: no
+
+Checksums
+---------
+0c3350930ed9e3c4e81894f76ce0462f3ac38a6f46f8cc39dd49b413119146fd  data/mage/provenance/REAL_MR_GENE_SELECTION_RULE_v2.txt
+d51a45048fb465f1593536f1b26e83973e50f11c77cbeb431dd86d8d400add4a  results/real_federated/paper_real_mr/Table_real_mr_candidate_gene_ranking_final.tsv
+9e78294da88919506930cfb16875942958cf46e8d257716ff32aef32a84ff03e  results/real_federated/paper_real_mr/Table_real_mr_gene_instrument_screen.tsv
+dd285c483857b20c31d3cc702980f800c1f1e8809259108899d025b355ce466c  results/real_federated/paper_real_mr/Table_real_mr_selected_gene.tsv
+6e36d7e9b3026d4682a2742116e282bd70a7a80e8f780919eea1825f6d4f47cf  results/real_federated/paper_real_mr/Table_real_mr_selected_instruments.tsv

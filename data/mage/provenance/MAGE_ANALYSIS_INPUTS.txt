@@ -1,0 +1,54 @@
+FedIV MAGE analysis inputs
+==========================
+
+1. Sample metadata
+   raw_metadata/sample.metadata.MAGE.v1.0.txt
+
+   Contains 731 MAGE sample records including:
+   - sample_kgpID
+   - continentalGroup
+   - population
+   - sex
+   - sequencing/sample metadata
+
+2. Expression phenotype
+   expression/inverse_normal_TMM.filtered.TSS.MAGE.v1.0.bed.gz
+
+   BED4+ format:
+   #Chr, start, end, Ensembl gene ID, then one column per MAGE sample.
+
+   MAGE documentation states that TMM expression was transformed using
+   a rank-based inverse-normal transformation and these values were used
+   for eQTL mapping and fine-mapping.
+
+   Samples: 731.
+
+3. eQTL covariates
+   genotype_pcs/eQTL_covariates.tab.gz
+
+   Rows:
+   - sex
+   - PC1-PC5
+   - PEER1-PEER60
+
+   Total covariates: 66.
+   Columns: 731 MAGE samples.
+
+4. eQTL gene summary
+   derived/eQTL_summary.MAGE.v1.0.txt.gz
+
+   Columns include:
+   - ensemblID
+   - geneSymbol
+   - variantsTested
+   - significantAssocs
+   - is_eGene
+   - finemappedCredibleSets
+
+5. Sample-order validation
+   Expression and eQTL covariate matrices contain the same 731 samples
+   in identical order.
+
+Known exclusion:
+HG00237 and NA11919 will be excluded from derived FedIV analysis inputs
+because of the documented MAGE v1.0 sample-swap issue.

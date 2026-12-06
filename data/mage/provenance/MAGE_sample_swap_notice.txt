@@ -1,0 +1,28 @@
+7-# MAGE: Multi-ancestry Analysis of Gene Expression
+8-
+9:## ⚠️ 2026-03-27 IMPORTANT NOTICE - SAMPLE SWAP ⚠️
+10-
+11-**A sample swap has been detected:**
+12-- Library SRR19762530 is labeled as being derived from HG00237; **it is actually derived from NA11919**.
+13-  - This library was NOT used for downstream QTL mapping. The HG00237 library used for QTL mapping was SRR19762247.
+14-- Library SRR19762653 is labled as being derived from NA11919; **it is actually derived from HG00237**.
+15-  - This library WAS used for downstream QTL mapping.
+16-
+17-
+18-**UPDATED STATUS 2026-04-03**
+19-- Two new runs have been added to BioProject PRJNA851328 to correct this sample swap:
+20-  - SRR37907959 derives from HG00237
+21-  - SRR37907958 derives from NA11919
+22-- These runs replace the incorrect labeled SRR19762530 and SRR19762653 runs
+23-  - A small note: SRR19762530 and SRR19762653 were re-labeled on SRA before being replaced. So SRR19762530 will appear as being derived from NA11919 if you look it up on SRA now.
+24-- **The Zenodo repository has NOT been updated yet. Please continue to use these data with caution.**
+25-
+26-Thank you Dr. Steven M. Heaton for making us aware of this issue.
+27-
+28----
+29-
+30-[![DOI](https://zenodo.org/badge/451943672.svg)](https://zenodo.org/doi/10.5281/zenodo.10072080)
+31-
+32-MAGE comprises RNA-seq data from lymphoblastoid cell lines derived from 731 individuals from the [1000 Genomes Project (1KGP)](https://doi.org/10.1038/nature15393), representing 26 globally-distributed populations across five continental groups. These data offer a large, geographically diverse, open access resource to facilitate studies of the distribution, genetic underpinnings, and evolution of variation in human transcriptomes and include data from several ancestry groups that were poorly represented in previous studies.
+33-
+34-

@@ -11,7 +11,7 @@ import os
 import csv
 import pandas as pd
 
-from config import (
+from synthetic.config import (
     SUMMARY_STATS_COLUMNS,
     SITES_DIR,
     SITE_FILE_TEMPLATE,

@@ -1,0 +1,27 @@
+FedIV real individual-level validation status
+
+Dataset:
+MAGE expression + NYGC/1000G 30x GRCh38 genotypes
+
+Gene:
+EIF2S1 / ENSG00000134001.15
+
+Analysis:
+729 individuals
+7068 post-QC cis SNPs
+Covariates: sex + PC1-PC5
+
+5 continental proxy sites:
+PASS — centralized/federated numerical equivalence
+
+26 population proxy sites:
+PASS — centralized/federated numerical equivalence
+
+26-population exploratory association heterogeneity:
+7068 testable SNPs
+700 nominal P < 0.05
+0 BH-FDR < 0.05
+
+Important:
+Population partitions are retrospective proxy sites, not real institutions.
+The heterogeneity analysis concerns SNP-expression associations, not causal effects.

@@ -1,8 +1,7 @@
 """
 compute_confidence_intervals.py
 
-Turns an MRResult (estimate + se from mr_estimators.py) into a normal-
-approximation confidence interval and a clean summary.
+Turns an MRResult (estimate + se from mr_estimators.py) into a method-specific confidence interval and a clean summary.
 
 IMPORTANT — THESE ARE NAIVE, NOT DP-AWARE, CONFIDENCE INTERVALS. When fed
 a DP-privatized MRResult (from the run_federated_private.py /
@@ -38,7 +37,22 @@ class CIResult:
 
 
 def confidence_interval(result: MRResult, confidence_level: float = 0.95) -> CIResult:
-    z = stats.norm.ppf(1 - (1 - confidence_level) / 2)
+    if not 0 < confidence_level < 1:
+        raise ValueError("Invalid confidence level.")
+
+    probability = 1 - (1 - confidence_level) / 2
+
+    if result.method == "MR-Egger":
+        dof = result.n_snps - 2
+
+        if dof <= 0:
+            raise ValueError(
+                "MR-Egger requires at least three SNPs."
+            )
+
+        z = stats.t.ppf(probability, df=dof)
+    else:
+        z = stats.norm.ppf(probability)
     return CIResult(
         method=result.method,
         estimate=result.estimate,
@@ -71,8 +85,8 @@ def print_summary(ci_results: list[CIResult], true_effect: float = None) -> None
 
 
 if __name__ == "__main__":
-    import config
-    from data_simulator import simulate_all_sites
+    from synthetic import config
+    from synthetic.data_simulator import simulate_all_sites
     from federated_aggregator import aggregate_sites_with_se
     from mr_estimators import ivw, mr_egger, weighted_median
 

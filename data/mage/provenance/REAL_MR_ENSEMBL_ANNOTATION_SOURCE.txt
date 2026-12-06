@@ -1,0 +1,14 @@
+FedIV real-MR gene annotation snapshot
+=====================================
+
+query_timestamp_utc: 2026-08-19T12:21:56.076332+00:00
+annotation_mode: new_rest_snapshot
+server: https://rest.ensembl.org
+endpoint: /lookup/id
+identifier handling: version suffix stripped before lookup
+biotype eligibility: protein_coding
+required assembly: GRCh38
+MAGE expression BED remains source of TSS/cis coordinates
+MHC_GRCh38: chr6:28510120-33480577
+MHC rule: exclude if MAGE TSS +/- 1 Mb cis window intersects MHC
+raw_json_sha256: 9cbc8cc636cfab9eb6d28fad4f4fa616cde7df91035a05a540dd8b995beaffc2

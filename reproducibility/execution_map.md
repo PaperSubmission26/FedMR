@@ -1,6 +1,6 @@
-# FedIV canonical execution map
+# FedMR canonical execution map
 
-This file lists the active publication-facing execution paths for FedIV.
+This file lists the active publication-facing execution paths for FedMR.
 Historical or rejected method-development branches are not part of this map.
 
 ## 1. Core exact federated association engine
@@ -19,20 +19,20 @@ Validation test:
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q
 ```
 
-Expected repository-cleanup validation: `140 passed`.
+Expected repository-cleanup validation: `177 passed`.
 
 ## 2. Real individual-level correctness benchmark: EIF2S1
 
 Five-site correctness:
 
 ```bash
-python real_individual_data/run_real_federated_validation.py
+python -m real_individual_data.run_real_federated_validation
 ```
 
 Twenty-six-population correctness:
 
 ```bash
-python real_individual_data/run_real_26pop_validation.py
+python -m real_individual_data.run_real_26pop_validation
 ```
 
 Key retained outputs:
@@ -62,7 +62,7 @@ Selection was exposure-only and outcome-blind.
 Canonical command:
 
 ```bash
-python real_individual_data/run_selected_gene_federated_validation.py
+python -m real_individual_data.run_selected_gene_federated_validation
 ```
 
 Expected key values:
@@ -84,7 +84,7 @@ Primary outputs:
 Canonical command:
 
 ```bash
-python real_individual_data/run_selected_instrument_huber_privacy.py
+python -m real_individual_data.run_selected_instrument_huber_privacy
 ```
 
 Frozen configuration:
@@ -102,14 +102,14 @@ Primary outputs:
 - `results/real_federated/paper_real_mr/Table_real_mr_selected_instrument_joint_DP_utility.tsv`
 - `results/real_federated/paper_real_mr/Figure_real_mr_selected_instrument_joint_DP_utility.png`
 
-The iterative Huber transcript is assumed to be visible only to a trusted coordinator or protected by secure aggregation/secure computation. FedIV does not implement cryptographic secure aggregation.
+The iterative Huber transcript is assumed to be visible only to a trusted coordinator or protected by secure aggregation/secure computation. FedMR does not implement cryptographic secure aggregation.
 
 ## 6. Public triglyceride outcome extraction/harmonization
 
 Relevant script:
 
 ```bash
-python real_individual_data/extract_frozen_outcome_associations.py
+python -m real_individual_data.extract_frozen_outcome_associations
 ```
 
 This operates on the frozen public GLGC 2021 transformed triglyceride outcome (`logTG_INV`) after the exposure gene/instruments have already been frozen.
@@ -122,7 +122,7 @@ Key output:
 Canonical command:
 
 ```bash
-python real_individual_data/run_real_mr_analysis.py
+python -m real_individual_data.run_real_mr_analysis
 ```
 
 Expected primary result:
@@ -150,7 +150,7 @@ Interpretation: this is a methodological case study, not a definitive biological
 Canonical script:
 
 ```bash
-python real_individual_data/audit_real_mr_dp_tail_stability.py
+python -m real_individual_data.audit_real_mr_dp_tail_stability
 ```
 
 Primary outputs:
@@ -183,7 +183,7 @@ Output:
 Canonical runner:
 
 ```bash
-python run_simulation_study.py
+python -m synthetic.run_simulation_study
 ```
 
 Publication outputs:
@@ -192,7 +192,7 @@ Publication outputs:
 - `results/simulations/paper/Table_simulation_system_scaling.tsv`
 - associated publication figures in `results/simulations/paper/`
 
-The completed publication run used 200 repetitions per scenario.
+The completed publication run used 1,000 repetitions per scenario.
 
 The full experiment does not need to be rerun merely for repository verification; frozen outputs and checksums are the publication record.
 
@@ -201,7 +201,7 @@ The full experiment does not need to be rerun merely for repository verification
 Canonical runner:
 
 ```bash
-python run_simulation_huber_privacy.py
+python -m synthetic.run_simulation_huber_privacy
 ```
 
 Frozen grid:
@@ -209,14 +209,14 @@ Frozen grid:
 - panel size m = {3, 5, 10, 20}
 - epsilon = {0.5, 1, 2, 5, 10}
 - delta = 1e-6
-- 100 synthetic datasets per N x m cell
+- 100 synthetic datasets per N x m x scenario cell (strong/weak instruments, null/alternative effects)
 - 50 DP draws per dataset/epsilon
 
 Publication outputs:
-- `results/simulations/paper/Table_simulation_huber_privacy_repetitions.tsv`
-- `results/simulations/paper/Table_simulation_huber_privacy_nonprivate_summary.tsv`
-- `results/simulations/paper/Table_simulation_huber_privacy_summary.tsv`
-- `results/simulations/paper/Table_simulation_huber_federated_exactness.tsv`
+- `results/simulations/paper/privacy_comparative/Table_privacy_comparative_repetitions.tsv`
+- `results/simulations/paper/privacy_comparative/Table_privacy_nonprivate_summary.tsv`
+- `results/simulations/paper/privacy_comparative/Table_privacy_comparative_summary.tsv`
+- `results/simulations/paper/privacy_comparative/Table_privacy_federated_exactness.tsv`
 
 The completed full grid should not be rerun unless an integrity problem is identified.
 
@@ -228,8 +228,18 @@ The completed full grid should not be rerun unless an integrity problem is ident
 - `reproducibility/R-session-info.txt`
 - `reproducibility/execution_map.md`
 
-The upstream MAGE repository retained under `data/mage/provenance/MAGE_repository/` is provenance material and is not listed as FedIV-owned source code.
+The upstream MAGE repository retained under `data/mage/provenance/MAGE_repository/` is provenance material and is not listed as FedMR-owned source code.
 
 ## Scope note
 
-The historical LDL -> Alzheimer’s disease analysis is intentionally excluded from the publication-facing FedIV repository and manuscript because it is not part of the final federated/private MR story.
+The historical LDL -> Alzheimer’s disease analysis is intentionally excluded from the publication-facing FedMR repository and manuscript because it is not part of the final federated/private MR story.
+
+## Additional ACOT1 analyses
+
+```bash
+python -m real_individual_data.run_acot1_comparative_privacy
+python -m real_individual_data.run_acot1_population_sensitivity
+Rscript real_individual_data/run_acot1_pivw_comparison.R
+```
+
+Use `bash run_all.sh --real` for the ordered retained-input workflow. The population script checks the original full-cohort OLS associations and six reported IVW estimates before writing. The comparative script checks the existing TSV if present. The pIVW analysis uses fresh matched draws and rounded noise SDs. Original-source acquisition remains distinct from this workflow; see dataset provenance.

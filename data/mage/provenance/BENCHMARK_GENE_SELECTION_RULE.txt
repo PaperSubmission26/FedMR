@@ -1,0 +1,48 @@
+FedIV real-data benchmark gene selection
+========================================
+
+Purpose:
+Select one MAGE gene for the first real individual-level
+centralized-versus-federated association benchmark.
+
+Selection must use MAGE exposure/eQTL information only.
+No disease outcome GWAS, MR estimate, or outcome association will
+be consulted when choosing the gene.
+
+Initial eligibility:
+1. Autosomal gene (chr1-chr22).
+2. MAGE is_eGene == True.
+3. At least one fine-mapped credible set.
+4. Multiple significant cis-eQTL associations.
+5. Prefer a relatively simple locus for the first correctness test.
+6. Final locus must have usable biallelic genotype variation in
+   matched MAGE/1000G individuals.
+
+Cis-region definition:
+GRCh38 transcription start site +/- 1 Mb.
+
+The final chosen gene and selection rationale will be recorded before
+any disease outcome data are examined.
+
+Final benchmark gene
+--------------------
+Gene symbol: EIF2S1
+Ensembl ID: ENSG00000134001.15
+MAGE chromosome: chr14
+MAGE BED TSS start: 67360327
+MAGE BED TSS end: 67360328
+MAGE variants tested: 9267
+MAGE significant associations: 1972
+MAGE fine-mapped credible sets: 1
+
+Rationale:
+EIF2S1 is a strong autosomal MAGE eGene with one fine-mapped credible
+set and many significant cis associations. It was selected using MAGE
+exposure/eQTL information only, before consulting any disease-outcome
+GWAS or MR result.
+
+For the initial FedIV correctness benchmark, preference was given to
+a conventional protein-coding locus away from the visibly repeated
+high-density candidate clusters in the shortlist.
+
+Genome build: GRCh38

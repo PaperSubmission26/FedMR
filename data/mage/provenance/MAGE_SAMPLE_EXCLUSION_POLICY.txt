@@ -1,0 +1,26 @@
+FedIV MAGE sample exclusion policy
+==================================
+
+Source processed release:
+MAGE v1.0 Zenodo archive.
+
+Known issue:
+The official MAGE repository reports a sample swap involving HG00237
+and NA11919, and states that the Zenodo processed-data release has not
+yet been updated for the correction.
+
+Both HG00237 and NA11919 are present in the processed eQTL phenotype
+matrices used by FedIV.
+
+FedIV policy:
+The original downloaded/raw files remain unchanged.
+
+For the FedIV real individual-level benchmark, HG00237 and NA11919 will
+be excluded consistently from phenotype, covariates, metadata and
+genotype data before centralized or federated analysis, unless a
+verified corrected processed release becomes available.
+
+Expected analysis sample size before any other QC:
+731 - 2 = 729 individuals.
+
+This exclusion will be documented in all real-data analysis reports.

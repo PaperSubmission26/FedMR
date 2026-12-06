@@ -1,0 +1,15 @@
+FedIV real MR analysis
+=======================
+
+Exposure: ACOT1 expression
+Outcome: GLGC 2021 trans-ancestry logTG_INV
+Frozen instruments: 3
+Primary estimator: first-order NOME IVW
+Sensitivity estimator: weighted median
+MR-Egger: not emphasized because 3 instruments provide only 1 residual degree of freedom
+Private exposure branch: locked Huber three-coordinate joint Gaussian output perturbation
+DP utility Monte Carlo draws per epsilon: 200000
+Monte Carlo base seed: 20260819
+Monte Carlo draws are internal characterization of a one-release mechanism distribution, not repeated DP releases.
+DP MR quantiles are privacy-noise utility bands, not DP-aware confidence intervals.
+No additional privacy budget is charged for MR post-processing of a single released coefficient vector.

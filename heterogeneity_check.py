@@ -35,7 +35,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import stats
 
-from data_simulator import SiteSufficientStats
+from synthetic.data_simulator import SiteSufficientStats
 from federated_aggregator import GlobalAssociation, aggregate_sites_with_se, _validate_sites_compatible
 from mr_estimators import MRResult, ivw
 from sensitivity_analysis import _validate_exposure_outcome_pair as _validate_exposure_outcome_pair_local
@@ -92,6 +92,28 @@ class SiteHeterogeneityReport:
     alpha: float
     warn_frac_threshold: float
     status: str                    # "PASS", "WARN", "FAIL" (any BH-FDR-significant SNP), or "NOT_APPLICABLE"
+
+
+    @property
+    def i_squared_per_snp(self) -> np.ndarray:
+        """Return descriptive site-level I-squared percentages."""
+        q = np.asarray(self.Q_per_snp, dtype=float)
+        result = np.full(q.shape, np.nan)
+
+        if self.df_per_snp <= 0:
+            return result
+
+        valid = np.isfinite(q) & (q >= 0)
+        result[valid] = 0.0
+
+        positive = valid & (q > 0)
+
+        result[positive] = 100.0 * np.maximum(
+            0.0,
+            1.0 - self.df_per_snp / q[positive]
+        )
+
+        return result
 
 
 def _validate_snp_arrays(alpha: float) -> None:
@@ -456,7 +478,7 @@ def print_site_report(report: SiteHeterogeneityReport) -> None:
 
 
 if __name__ == "__main__":
-    from data_simulator import simulate_all_sites
+    from synthetic.data_simulator import simulate_all_sites
 
     panel, exposure_sites, outcome_sites = simulate_all_sites()
     global_exposure = aggregate_sites_with_se(exposure_sites)
