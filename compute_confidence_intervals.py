@@ -1,21 +1,9 @@
-"""
-compute_confidence_intervals.py
+"""Conventional MR confidence intervals for estimates and sampling SEs.
 
-Turns an MRResult (estimate + se from mr_estimators.py) into a method-specific confidence interval and a clean summary.
-
-IMPORTANT — THESE ARE NAIVE, NOT DP-AWARE, CONFIDENCE INTERVALS. When fed
-a DP-privatized MRResult (from the run_federated_private.py /
-dp_mechanism.py path), the se here is the ORDINARY post-privatization
-sampling standard error — it does NOT add the DP noise's own variance or
-account for clipping bias. That means CIs computed on privatized results
-UNDER-STATE the true uncertainty (empirically: coverage measured in
-privacy_budget_sweep.py's output can sit noticeably below the nominal
-95%, or in some regimes appear to float above it by coincidence — either
-way, the number is not meaningful for the private pipeline as-is). Do
-not describe or label these as "DP confidence intervals" anywhere until
-a DP-aware version (adding DP-noise variance + clipping-bias correction
-to the formula below) is actually implemented — that is still a TODO,
-not done in this file.
+These intervals are not calibrated for privacy perturbation, clipping, or
+regularization bias. Applying them to perturbed associations does not establish
+nominal coverage. The privacy study evaluates conditional intervals empirically;
+its Monte Carlo quantiles describe utility, not DP-aware confidence intervals.
 """
 
 from dataclasses import dataclass

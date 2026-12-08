@@ -3,13 +3,13 @@
 # Independent external MR-software QA check for the frozen ACOT1 3-IV analysis.
 #
 # This script deliberately uses the CRAN MendelianRandomization package rather
-# than any FedIV MR implementation. The input table is already harmonized.
+# than any FedMR MR implementation. The input table is already harmonized.
 #
 # IMPORTANT:
 #   - model = "random" is explicit because MendelianRandomization defaults to
 #     fixed effects when there are <= 3 variants.
 #   - weights = "simple" matches first-order/NOME IVW weights.
-#   - distribution = "normal" matches the frozen FedIV confidence interval.
+#   - distribution = "normal" matches the frozen FedMR confidence interval.
 
 input_path <- "results/real_federated/paper_real_mr/Table_real_mr_analysis_input.tsv"
 output_path <- "results/real_federated/paper_real_mr/Table_real_mr_external_MR_crosscheck.tsv"
@@ -76,8 +76,8 @@ external <- c(
   Q = as.numeric(fit@Heter.Stat[1])
 )
 
-# Frozen FedIV results from the canonical real analysis.
-fediv <- c(
+# Frozen FedMR results from the canonical real analysis.
+fedmr <- c(
   estimate = 0.006237076589676015,
   se = 0.0022259073212311815,
   ci_low = 0.0018743784071388707,
@@ -86,13 +86,13 @@ fediv <- c(
   Q = 3.00023087776235
 )
 
-difference <- external - fediv
+difference <- external - fedmr
 tolerance <- 1e-10
 passed <- abs(difference) <= tolerance
 
 result <- data.frame(
   metric = names(external),
-  FedIV = unname(fediv),
+  FedMR = unname(fedmr),
   external_MendelianRandomization = unname(external),
   difference = unname(difference),
   abs_difference = abs(unname(difference)),
@@ -110,7 +110,7 @@ write.table(
 )
 
 cat("============================================================\n")
-cat("FedIV external MR-software QA cross-check\n")
+cat("FedMR external MR-software QA cross-check\n")
 cat("============================================================\n")
 cat("Package: MendelianRandomization ",
     as.character(utils::packageVersion("MendelianRandomization")), "\n", sep = "")
@@ -129,7 +129,7 @@ cat("  RSE     =", format(as.numeric(fit@RSE), digits = 15), "\n")
 cat("\nOutput written to:\n  ", output_path, "\n", sep = "")
 
 if (!all(passed)) {
-  stop("\nFAIL: external MR result does not match frozen FedIV result within tolerance.")
+  stop("\nFAIL: external MR result does not match frozen FedMR result within tolerance.")
 }
 
-cat("\nPASS: external MR-software result matches the frozen FedIV IVW result.\n")
+cat("\nPASS: external MR-software result matches the frozen FedMR IVW result.\n")

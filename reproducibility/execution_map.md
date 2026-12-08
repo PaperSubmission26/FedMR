@@ -115,7 +115,7 @@ python -m real_individual_data.extract_frozen_outcome_associations
 This operates on the frozen public GLGC 2021 transformed triglyceride outcome (`logTG_INV`) after the exposure gene/instruments have already been frozen.
 
 Key output:
-- `results/real_federated/paper_real_mr/Table_real_mr_harmonized_outcome_associations.tsv`
+- `data/mage/frozen_mr/Table_real_mr_harmonized_outcome_associations.tsv`
 
 ## 7. Primary real ACOT1 -> triglyceride MR analysis
 
@@ -228,7 +228,7 @@ The completed full grid should not be rerun unless an integrity problem is ident
 - `reproducibility/R-session-info.txt`
 - `reproducibility/execution_map.md`
 
-The upstream MAGE repository retained under `data/mage/provenance/MAGE_repository/` is provenance material and is not listed as FedMR-owned source code.
+The upstream MAGE repository snapshot is archived outside the active project. Its commit identifier and source provenance are retained.
 
 ## Scope note
 

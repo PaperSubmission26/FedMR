@@ -3,8 +3,7 @@ multicov_federated.py
 
 Generalizes data_simulator.py's SiteSufficientStats (fixed design:
 trait ~ 1 + G + X, exactly 10 scalar sums) to an arbitrary number of
-adjustment covariates, per the roadmap's Milestone 3 / Section 7.1
-("Generalized local statistics"). Site-level statistic derivation and the coordinator's aggregation logic
+adjustment covariates. Site-level statistic derivation and the coordinator's aggregation logic
 live together in this one file — they are small, always imported
 together, and never used independently.
 
@@ -28,9 +27,8 @@ change that argument, only the dimensionality it's applied at.
 
 Covariates C_1..C_p are assumed identical in definition across every
 site (e.g. same genotype-PC columns, same coding for sex) — this is a
-precondition of the real MAGE experiment (Section 7.2: "Centralized and
-federated comparisons must use exactly the same covariate matrix"), and
-is checked by aggregate_matrix_sites' cross-site validation.
+precondition of the real MAGE experiment. Cross-site validation checks
+matching covariate names, but does not establish identical preprocessing.
 
 COORDINATOR LOGIC: for each SNP j, sums each site's (A_j, b_j, q_j, n_j)
 — exactly additive across disjoint samples for the same reason the 3x3
@@ -270,8 +268,8 @@ def _validate_matrix_sites_compatible(sites: list[SiteMatrixStats]) -> None:
                 f"{s.site_name}: covariate_names={s.covariate_names} does not match "
                 f"{ref.site_name}'s covariate_names={ref.covariate_names} — every site "
                 "must release sufficient statistics built from the identical covariate "
-                "definition (Section 7.2: centralized and federated models must use "
-                "exactly the same covariate matrix)."
+                "definition; centralized and federated models must use "
+                "identical preprocessing."
             )
 
 

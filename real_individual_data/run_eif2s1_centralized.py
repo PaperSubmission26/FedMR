@@ -1,105 +1,113 @@
-import numpy as np
-import pandas as pd
+"""Command-line analysis; importing this module does not execute it."""
 
-SAMPLES = "data/mage/derived/EIF2S1_analysis_samples.tsv"
-GENOTYPES = "data/mage/derived/EIF2S1_genotypes.npz"
-OUT = "results/real_federated/EIF2S1_centralized_associations.tsv"
 
-df = pd.read_csv(SAMPLES, sep="\t")
+def main():
+    import numpy as np
+    import pandas as pd
 
-data = np.load(GENOTYPES)
+    SAMPLES = "data/mage/derived/EIF2S1_analysis_samples.tsv"
+    GENOTYPES = "data/mage/derived/EIF2S1_genotypes.npz"
+    OUT = "results/real_federated/EIF2S1_centralized_associations.tsv"
 
-G = data["G"].astype(float)
-sample_ids = data["sample_ids"]
+    df = pd.read_csv(SAMPLES, sep="\t")
 
-assert len(df) == 729
-assert G.shape == (729, 7068)
+    data = np.load(GENOTYPES)
 
-assert np.array_equal(
-    df["sample_id"].astype(str).to_numpy(),
-    sample_ids.astype(str),
-), "Sample order mismatch between phenotype/covariate and genotype matrices"
+    G = data["G"].astype(float)
+    sample_ids = data["sample_ids"]
 
-y = df["expression"].to_numpy(dtype=float)
+    assert len(df) == 729
+    assert G.shape == (729, 7068)
 
-C = df[
-    ["sex", "PC1", "PC2", "PC3", "PC4", "PC5"]
-].to_numpy(dtype=float)
+    assert np.array_equal(
+        df["sample_id"].astype(str).to_numpy(),
+        sample_ids.astype(str),
+    ), "Sample order mismatch between phenotype/covariate and genotype matrices"
 
-assert np.all(np.isfinite(y))
-assert np.all(np.isfinite(C))
-assert np.all(np.isfinite(G))
+    y = df["expression"].to_numpy(dtype=float)
 
-n = len(y)
-d = 2 + C.shape[1]       # intercept + G + 6 covariates
-dof = n - d
+    C = df[
+        ["sex", "PC1", "PC2", "PC3", "PC4", "PC5"]
+    ].to_numpy(dtype=float)
 
-results = []
+    assert np.all(np.isfinite(y))
+    assert np.all(np.isfinite(C))
+    assert np.all(np.isfinite(G))
 
-for j in range(G.shape[1]):
-    g = G[:, j]
+    n = len(y)
+    d = 2 + C.shape[1]       # intercept + G + 6 covariates
+    dof = n - d
 
-    Z = np.column_stack([
-        np.ones(n),
-        g,
-        C,
-    ])
+    results = []
 
-    # Independent SVD-based least-squares fit
-    coef, _, rank, _ = np.linalg.lstsq(Z, y, rcond=None)
+    for j in range(G.shape[1]):
+        g = G[:, j]
 
-    if rank != d:
-        raise np.linalg.LinAlgError(
-            f"Rank deficient SNP {data['snp_id'][j]}: rank={rank}, expected={d}"
-        )
+        Z = np.column_stack([
+            np.ones(n),
+            g,
+            C,
+        ])
 
-    residual = y - Z @ coef
-    rss = float(residual @ residual)
-    sigma2 = rss / dof
+        # Independent SVD-based least-squares fit
+        coef, _, rank, _ = np.linalg.lstsq(Z, y, rcond=None)
 
-    # Independent SVD calculation of (Z'Z)^-1
-    _, singular_values, Vt = np.linalg.svd(Z, full_matrices=False)
+        if rank != d:
+            raise np.linalg.LinAlgError(
+                f"Rank deficient SNP {data['snp_id'][j]}: rank={rank}, expected={d}"
+            )
 
-    ZtZ_inv = (
-        Vt.T * (1.0 / singular_values**2)
-    ) @ Vt
+        residual = y - Z @ coef
+        rss = float(residual @ residual)
+        sigma2 = rss / dof
 
-    var_beta_g = sigma2 * ZtZ_inv[1, 1]
+        # Independent SVD calculation of (Z'Z)^-1
+        _, singular_values, Vt = np.linalg.svd(Z, full_matrices=False)
 
-    if not np.isfinite(var_beta_g) or var_beta_g <= 0:
-        raise ValueError(
-            f"Invalid genotype coefficient variance for {data['snp_id'][j]}"
-        )
+        ZtZ_inv = (
+            Vt.T * (1.0 / singular_values**2)
+        ) @ Vt
 
-    se_g = np.sqrt(var_beta_g)
+        var_beta_g = sigma2 * ZtZ_inv[1, 1]
 
-    results.append({
-        "CHROM": str(data["chrom"][j]),
-        "POS": int(data["pos"][j]),
-        "ID": str(data["snp_id"][j]),
-        "REF": str(data["ref"][j]),
-        "ALT": str(data["alt"][j]),
-        "beta_G": float(coef[1]),
-        "se_G": float(se_g),
-        "residual_variance": float(sigma2),
-        "n": n,
-    })
+        if not np.isfinite(var_beta_g) or var_beta_g <= 0:
+            raise ValueError(
+                f"Invalid genotype coefficient variance for {data['snp_id'][j]}"
+            )
 
-out = pd.DataFrame(results)
-out.to_csv(OUT, sep="\t", index=False)
+        se_g = np.sqrt(var_beta_g)
 
-assert len(out) == 7068
-assert np.all(np.isfinite(out["beta_G"]))
-assert np.all(out["se_G"] > 0)
-assert np.all(out["residual_variance"] > 0)
-assert np.all(out["n"] == 729)
+        results.append({
+            "CHROM": str(data["chrom"][j]),
+            "POS": int(data["pos"][j]),
+            "ID": str(data["snp_id"][j]),
+            "REF": str(data["ref"][j]),
+            "ALT": str(data["alt"][j]),
+            "beta_G": float(coef[1]),
+            "se_G": float(se_g),
+            "residual_variance": float(sigma2),
+            "n": n,
+        })
 
-print("PASS")
-print("individuals:", n)
-print("covariates:", C.shape[1])
-print("regression parameters:", d)
-print("SNPs fitted:", len(out))
-print("finite beta_G:", bool(np.all(np.isfinite(out["beta_G"]))))
-print("positive SE:", bool(np.all(out["se_G"] > 0)))
-print("positive residual variance:", bool(np.all(out["residual_variance"] > 0)))
-print("output:", OUT)
+    out = pd.DataFrame(results)
+    out.to_csv(OUT, sep="\t", index=False)
+
+    assert len(out) == 7068
+    assert np.all(np.isfinite(out["beta_G"]))
+    assert np.all(out["se_G"] > 0)
+    assert np.all(out["residual_variance"] > 0)
+    assert np.all(out["n"] == 729)
+
+    print("PASS")
+    print("individuals:", n)
+    print("covariates:", C.shape[1])
+    print("regression parameters:", d)
+    print("SNPs fitted:", len(out))
+    print("finite beta_G:", bool(np.all(np.isfinite(out["beta_G"]))))
+    print("positive SE:", bool(np.all(out["se_G"] > 0)))
+    print("positive residual variance:", bool(np.all(out["residual_variance"] > 0)))
+    print("output:", OUT)
+
+
+if __name__ == "__main__":
+    main()

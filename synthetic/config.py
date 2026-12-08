@@ -57,73 +57,7 @@ N_OUTCOME_SITES = len(OUTCOME_SITE_SIZES)
 CORRECTNESS_ATOL = 1e-8
 CORRECTNESS_RTOL = 1e-6
 
-# ---- Phase 3: differential privacy ----
-# Record-level adjacency: neighboring datasets differ by one individual's
-# (G, X, trait) row. Every quantity a site releases must be a function of
-# CLIPPED inputs — DP noise calibrated to an unbounded statistic's
-# sensitivity is not a real guarantee (see dp_mechanism.py).
-#
-# Genotype dosage G is already naturally bounded in [0, 2] (0/1/2 copies
-# of the effect allele) — no clipping needed there. X and the trait
-# (exposure or outcome) are clipped to the ranges below before any
-# sufficient statistic is computed from them.
-CLIP_G = (0.0, 2.0)
-CLIP_X = (-4.0, 4.0)          # covariate is ~N(0,1) in simulation; +-4 SD covers it, clip if real data differs
-CLIP_TRAIT = (-8.0, 8.0)      # exposure/outcome noise SD ~1, causal paths add a few units; generous margin
-
-# default privacy budget for a single non-swept DP release (used by
-# run_dp_pipeline.py's non-sweep entry point; the epsilon sweep for
-# plotting the privacy-utility curve is configured separately there).
-# default privacy budget for a single non-swept DP release (used by
-# dp_mechanism.py's __main__ demo; the epsilon sweep for plotting the
-# full privacy-utility curve, including much smaller/stricter epsilon
-# default privacy budget for a single non-swept DP release (used by
-# dp_mechanism.py's __main__ demo; the epsilon sweep for plotting the
-# full privacy-utility curve, including much smaller/stricter epsilon
-# values, is a separate later script).
-#
-# WHY THIS DEFAULT IS THIS LARGE: at N_SNPS=50 with 9 privatized fields
-# under basic composition, using the CORRECTLY calibrated analytic
-# Gaussian mechanism (valid for all epsilon > 0 — see
-# dp_mechanism.analytic_gaussian_sigma), per-SNP identifiability needs
-# roughly epsilon >= 300 for this config to reliably recover the true
-# effect. This number went UP from an earlier, incorrect version of this
-# file that used the classical closed-form Gaussian calibration
-# (sigma = sensitivity*sqrt(2ln(1.25/delta))/epsilon) outside its proven
-# valid range (epsilon <= 1) — that formula silently UNDERSTATES the
-# noise needed once per-field epsilon exceeds ~1 (which happens for
-# every one of the sweep's total-epsilon values except the smallest),
-# so results computed under it were not actually private at the claimed
-# epsilon. This default is corrected, not just re-tuned to "look good".
-# This IS a weak privacy guarantee — real epsilon this large gives very
-# little protection. Tightening clip bounds to the data's actual range
-# and/or using a tighter composition accountant (advanced
-# composition/zCDP instead of basic composition) would both lower the
-# epsilon needed for the same identifiability — both flagged as future
-# refinements in dp_mechanism.py, not yet implemented.
-DP_EPSILON = 500.0
-DP_DELTA = 1e-6
-
-# Study-level total budget ceiling — distinct from DP_EPSILON/DP_DELTA
-# above (which are PER-SITE, PER-RUN values). Per the problem statement's
-# "Composition" commitment, real deployments must cap the TOTAL privacy
-# spent across every release of the SAME protected dataset over the
-# whole study (repeated analyses, diagnostics, re-runs). This does NOT
-# apply to privacy_budget_sweep.py's synthetic-data sweep (explicitly
-# exempt — see that file's module docstring) but DOES apply to any
-# future real-data case study (Phase 6): every re-privatization of the
-# same real dataset must be charged against this ceiling, not just
-# against a fresh per-run budget as if each run were an independent
-# dataset.
-TOTAL_STUDY_EPSILON_BUDGET = 2000.0
-TOTAL_STUDY_DELTA_BUDGET = 1e-4
-
-# analytic Gaussian mechanism, so DELTA must be > 0 (pure epsilon-DP via
-# Laplace is also supported per-scalar-query in dp_mechanism.py, but the
-# vector-valued per-SNP releases here use the Gaussian mechanism, which
-# needs a delta slack term).
-assert 0 < DP_DELTA < 1, "DP_DELTA must be in (0, 1) for the analytic Gaussian mechanism."
-
+# Privacy experiment settings are defined by the active Huber study runner.
 
 def get_rng(stream_name: str) -> np.random.Generator:
     """

@@ -26,10 +26,6 @@ OPT_ETA = 1e-8
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/simulations/paper"
-REP_OUT = OUT / "Table_simulation_huber_privacy_repetitions.tsv"
-NONPRIVATE_OUT = OUT / "Table_simulation_huber_privacy_nonprivate_summary.tsv"
-DP_OUT = OUT / "Table_simulation_huber_privacy_summary.tsv"
-EXACT_OUT = OUT / "Table_simulation_huber_federated_exactness.tsv"
 
 TAU, LAMBDA, DELTA = 0.25, 0.01, 1e-6
 EPS = [0.5, 1.0, 2.0, 5.0, 10.0]
@@ -285,7 +281,6 @@ def one_dataset(n, m, rep, draws, audit, truth=TRUE_BETA, strength='strong', sce
             cx=CX,
             scale=1.0,
             eta=OPT_ETA,
-            coordinate=False,
         )
         dp_rows = []
         for eps in EPS:
@@ -392,6 +387,9 @@ def _main(output_dir):
 
     reps_n = SMOKE_REPS if args.smoke else 100
     draws = SMOKE_DRAWS if args.smoke else 50
+    # Smoke exercises every scenario and privacy budget on a small panel.
+    n_values = [729] if args.smoke else N_VALUES
+    m_values = [3] if args.smoke else M_VALUES
 
     output_dir = output_dir / "privacy_comparative"
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -407,8 +405,8 @@ def _main(output_dir):
         (sid, label, truth, strength, n, m)
         for sid, (label, truth, strength)
         in enumerate(scenarios)
-        for n in N_VALUES
-        for m in M_VALUES
+        for n in n_values
+        for m in m_values
     ]
 
     reps, dp_rows, exact = [], [], []
@@ -637,17 +635,20 @@ def _main(output_dir):
         ),
     ]
 
-    for label, truth, strength in scenarios:
+    plot_scenarios = scenarios[:1] if args.smoke else scenarios
+    plot_metrics = figures[:1] if args.smoke else figures
+    for label, truth, strength in plot_scenarios:
 
         subset = summary[summary["scenario"] == label]
 
-        for metric, ylabel, col1, col2 in figures:
+        for metric, ylabel, col1, col2 in plot_metrics:
 
             fig, axes = plt.subplots(
-                len(N_VALUES),
-                len(M_VALUES),
-                figsize=(13, 9),
+                len(n_values),
+                len(m_values),
+                figsize=(5, 4) if args.smoke else (13, 9),
                 sharex=True,
+                squeeze=False,
             )
 
             if metric in ("coverage", "rejection"):
@@ -657,9 +658,9 @@ def _main(output_dir):
             else:
                 names = ["Private IVW", "Private dIVW"]
 
-            for i, n in enumerate(N_VALUES):
+            for i, n in enumerate(n_values):
 
-                for j, m in enumerate(M_VALUES):
+                for j, m in enumerate(m_values):
 
                     ax = axes[i, j]
 
@@ -713,7 +714,7 @@ def _main(output_dir):
                     if j == 0:
                         ax.set_ylabel(ylabel)
 
-                    if i == len(N_VALUES) - 1:
+                    if i == len(n_values) - 1:
                         ax.set_xlabel("Epsilon")
 
             handles, labels = axes[0, 0].get_legend_handles_labels()
@@ -737,7 +738,7 @@ def _main(output_dir):
             fig.savefig(
                 output_dir /
                 f"Figure_privacy_{label}_{metric}.png",
-                dpi=300,
+                dpi=100 if args.smoke else 300,
                 bbox_inches="tight"
             )
 
@@ -752,7 +753,7 @@ def _main(output_dir):
     print("Invalid private IVW rate:",
           dp["invalid_DP_MR_rate"].mean())
     print("Tables generated:", len(tables))
-    print("Figures generated:", len(scenarios) * len(figures))
+    print("Figures generated:", len(plot_scenarios) * len(plot_metrics))
     print("Output directory:", output_dir)
     print("RESULT: PASS")
 

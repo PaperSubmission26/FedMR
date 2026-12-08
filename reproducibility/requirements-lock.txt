@@ -113,7 +113,7 @@ nvidia-nvtx-cu12==12.1.105
 opacus==1.5.4
 opt_einsum==3.4.0
 optree==0.19.0
-packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1769093650/work
+# packaging: historical machine-local build URI omitted; resolve via environment.yml.
 pandas==2.3.3
 pandocfilters==1.5.1
 parso==0.8.7

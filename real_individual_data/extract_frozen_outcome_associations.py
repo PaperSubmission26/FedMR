@@ -20,17 +20,17 @@ OUTCOME_DIR = (
 )
 
 INSTRUMENTS = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_instruments.tsv"
 )
 
 OUT_MAPPING = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_instrument_GRCh38_to_GRCh37.tsv"
 )
 
 OUT_HARMONIZED = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_harmonized_outcome_associations.tsv"
 )
 
@@ -137,7 +137,7 @@ def ensembl_map_position(
             "Content-Type":
                 "application/json",
             "User-Agent":
-                "FedIV-real-MR/1.0",
+                "FedMR-real-MR/1.0",
         },
     )
 
@@ -210,7 +210,7 @@ def download_readme():
         README_URL,
         headers={
             "User-Agent":
-                "FedIV-real-MR/1.0"
+                "FedMR-real-MR/1.0"
         },
     )
 

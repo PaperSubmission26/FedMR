@@ -1,15 +1,4 @@
-"""
-test_multicov_federated_equivalence.py
-
-Phase (real-data prep) Milestone 3 exact-equivalence proof: the
-generalized matrix-sufficient-statistic aggregator (multicov_federated.py)
-must reproduce pooled centralized OLS with
-p >= 2 covariates, the same way federated_aggregator.py was already
-proven equivalent to centralized OLS for p == 1
-(test_federated_matches_centralized.py). This must pass BEFORE the
-generalized engine is ever pointed at real MAGE/1000G data
-(Section 19, Milestone 3 / Milestone 4 ordering).
-"""
+"""Numerical equivalence of multi-covariate federated and pooled OLS."""
 
 import numpy as np
 import pytest
@@ -133,9 +122,7 @@ def test_federated_matches_centralized_multicov(p):
             global_assoc.se_G[j], se_ref, atol=1e-10, rtol=1e-9,
             err_msg=f"SNP {j}, p={p}: federated se_G != centralized se_ref",
         )
-        # Residual variance (sigma^2) is itself part of the real-data
-        # correctness benchmark per the roadmap, not just an internal to
-        # beta/se — check it explicitly rather than only via its effect on se.
+        # Residual variance is part of the correctness benchmark.
         np.testing.assert_allclose(
             global_assoc.residual_variance[j], sigma2_ref, atol=1e-10, rtol=1e-9,
             err_msg=f"SNP {j}, p={p}: federated residual_variance != centralized sigma2_ref",

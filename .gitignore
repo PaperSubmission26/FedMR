@@ -66,12 +66,18 @@ Thumbs.db
 /data/outcome_gwas/glgc_2021/*
 !/data/outcome_gwas/glgc_2021/*README*
 
-# Research outputs excluded until disclosure review
+!/data/gtex/
+/data/gtex/*
+!/data/gtex/README.md
+!/data/outcome_gwas/glgc_2021/README_liver.md
+
+# Research outputs and frozen prepared inputs excluded until disclosure review
 /results/
 
 # Historical archives
 /archive/
 /FedIV_private_archive/
+/FedMR_archive/
 
 # Temporary files
 *.log

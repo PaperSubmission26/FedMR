@@ -18,17 +18,17 @@ INDIR = (
 )
 
 INPUT = (
-    INDIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_candidate_gene_ranking.tsv"
 )
 
 ANNOTATION_OUT = (
-    INDIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_candidate_gene_annotation.tsv"
 )
 
 FINAL_RANKING_OUT = (
-    INDIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_candidate_gene_ranking_final.tsv"
 )
 
@@ -50,8 +50,8 @@ RAW_JSON = (
 
 SOURCE_INFO = (
     ROOT
-    / "data/mage/provenance"
-    / "REAL_MR_ENSEMBL_ANNOTATION_SOURCE.txt"
+    / "results/real_federated/paper_real_mr"
+    / "REAL_MR_ENSEMBL_ANNOTATION_reproduced.txt"
 )
 
 ENSEMBL_SERVER = "https://rest.ensembl.org"
@@ -101,7 +101,7 @@ def post_lookup(ids):
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "FedIV-real-MR-gene-annotation/1.0",
+            "User-Agent": "FedMR-real-MR-gene-annotation/1.0",
         },
         method="POST",
     )
@@ -530,6 +530,7 @@ def make_figure(funnel):
 
 
 def main():
+    INDIR.mkdir(parents=True, exist_ok=True)
 
     if not INPUT.exists():
         raise FileNotFoundError(INPUT)
@@ -682,7 +683,7 @@ def main():
     ) as f:
 
         f.write(
-            "FedIV real-MR gene annotation snapshot\n"
+            "FedMR real-MR gene annotation snapshot\n"
         )
         f.write(
             "=====================================\n\n"

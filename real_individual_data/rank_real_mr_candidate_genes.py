@@ -16,8 +16,7 @@ EXPRESSION_BED = (
 )
 
 OUT = (
-    ROOT
-    / "results/real_federated/paper_real_mr"
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_candidate_gene_ranking.tsv"
 )
 

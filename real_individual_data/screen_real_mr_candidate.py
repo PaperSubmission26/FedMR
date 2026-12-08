@@ -13,8 +13,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 
 RANKING = (
-    ROOT
-    / "results/real_federated/paper_real_mr"
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_candidate_gene_ranking_final.tsv"
 )
 
@@ -55,22 +54,22 @@ RESULT_DIR = (
 )
 
 DETAIL_DIR = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "candidate_details"
 )
 
 SCREEN_TABLE = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_gene_instrument_screen.tsv"
 )
 
 SELECTED_GENE = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_gene.tsv"
 )
 
 SELECTED_INSTRUMENTS = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_instruments.tsv"
 )
 

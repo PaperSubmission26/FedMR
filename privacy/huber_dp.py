@@ -130,8 +130,13 @@ def validate_sites(sites, cx, dimension, coordinate=1):
     return n
 
 
-def joint_sensitivity(n, m, tau, ridge, cx, scale=1., eta=0., *, coordinate=False):
-    """Bound in requested coefficient units; coordinate assumes |z_j| <= 1.
+def joint_sensitivity(n, m, tau, ridge, cx, scale=1., eta=0.):
+    """Conservative joint L2 bound for a fixed panel under replace-one adjacency.
+
+    Each ridge-regularized fit is lambda-strongly convex; a single
+    replaced row changes the average loss gradient by at most
+    2*tau*cx/n. Projection onto a genotype coefficient cannot increase
+    the norm. The sqrt(m) factor bounds the joint vector.
 
     eta bounds the Euclidean objective gradient at each approximate fit.
     """
@@ -139,8 +144,7 @@ def joint_sensitivity(n, m, tau, ridge, cx, scale=1., eta=0., *, coordinate=Fals
         raise ValueError('n and m must be positive integers')
     if not all(math.isfinite(v) and v > 0 for v in (tau, ridge, cx, scale)) or not math.isfinite(eta) or eta < 0:
         raise ValueError('invalid sensitivity parameters')
-    factor = cx + min(cx, 1.) if coordinate else 2*cx
-    return scale * math.sqrt(m) * (tau*factor/(n*ridge) + 2*eta/ridge)
+    return scale * math.sqrt(m) * (tau*(2*cx)/(n*ridge) + 2*eta/ridge)
 
 
 def analytic_delta(epsilon, sigma, sensitivity):

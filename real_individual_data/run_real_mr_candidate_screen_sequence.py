@@ -14,20 +14,17 @@ SCREEN_SCRIPT = (
 )
 
 SCREEN_TABLE = (
-    ROOT
-    / "results/real_federated/paper_real_mr"
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_gene_instrument_screen.tsv"
 )
 
 SELECTED_GENE = (
-    ROOT
-    / "results/real_federated/paper_real_mr"
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_gene.tsv"
 )
 
 SELECTED_INSTRUMENTS = (
-    ROOT
-    / "results/real_federated/paper_real_mr"
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_instruments.tsv"
 )
 

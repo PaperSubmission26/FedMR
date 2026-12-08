@@ -36,19 +36,20 @@ def test_calibration(eps,expected):
     assert analytic_delta(eps,sigma*.99,s)>1e-6
 
 @pytest.mark.parametrize('seed',range(10))
-def test_neighbor_coordinate(seed):
+def test_neighbor_full_norm_bound(seed):
     Z,y=data(50,seed); Z2=Z.copy(); y2=y.copy()
     Z2[0]=[1,1,1]; y2[0]=-1
     a=fit_objective(lambda t:central_objective(t,Z,y,.25,.01),3)
     b=fit_objective(lambda t:central_objective(t,Z2,y2,.25,.01),3)
-    bound=joint_sensitivity(50,1,.25,.01,math.sqrt(3),eta=1e-8,coordinate=True)
-    assert abs(a.x[1]-b.x[1])<=bound
+    bound=joint_sensitivity(50,1,.25,.01,math.sqrt(3),eta=1e-8 )
+    assert np.linalg.norm(a.x-b.x)<=bound
 
 def test_bounds():
     s=joint_sensitivity(729,3,.25,.01,math.sqrt(3),4.)
     assert s==pytest.approx(.8230452674897119)
     assert joint_sensitivity(729,3,.25,.01,math.sqrt(3),4.,1e-8)>s
-    assert joint_sensitivity(729,3,.25,.01,math.sqrt(3),4.,coordinate=True)<s
+    assert joint_sensitivity(729,1,.25,.01,math.sqrt(3),4.) * math.sqrt(3) == pytest.approx(s)
+    with pytest.raises(TypeError): joint_sensitivity(729,3,.25,.01,math.sqrt(3),coordinate=True)
     with pytest.raises(ValueError): joint_sensitivity(0,3,.25,.01,1)
     with pytest.raises(ValueError): calibrate_sigma(1,1,1)
     Z,y=data(); Z[0,1]=2

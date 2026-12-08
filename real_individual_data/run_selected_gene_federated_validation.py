@@ -33,7 +33,7 @@ RESULT_DIR = (
 )
 
 DETAIL_DIR = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "candidate_details"
 )
 
@@ -53,12 +53,12 @@ SITE_STATS_DIR = (
 )
 
 SELECTED_GENE = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_gene.tsv"
 )
 
 SELECTED_INSTRUMENTS = (
-    RESULT_DIR
+    ROOT / "data/mage/frozen_mr"
     / "Table_real_mr_selected_instruments.tsv"
 )
 

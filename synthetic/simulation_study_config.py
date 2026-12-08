@@ -1,5 +1,5 @@
 """
-Generalized simulation-study configuration for FedIV.
+Generalized simulation-study configuration for FedMR.
 
 This file DOES NOT replace config.py.
 

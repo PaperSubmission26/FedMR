@@ -1742,7 +1742,7 @@ def _main(stack):
     )
 
     print(
-        "=== GENERALIZED FEDIV SIMULATION STUDY ==="
+        "=== GENERALIZED FEDMR SIMULATION STUDY ==="
     )
 
     print()
