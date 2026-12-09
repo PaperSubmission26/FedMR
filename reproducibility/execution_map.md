@@ -19,7 +19,7 @@ Validation test:
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q
 ```
 
-Expected repository-cleanup validation: `177 passed`.
+At the validated code baseline `80b5b35`, the reported test suite passed 248 tests. The 15 numerical compatibility configurations were separate development checks, not additional pytest cases.
 
 ## 2. Real individual-level correctness benchmark: EIF2S1
 
@@ -243,3 +243,130 @@ Rscript real_individual_data/run_acot1_pivw_comparison.R
 ```
 
 Use `bash run_all.sh --real` for the ordered retained-input workflow. The population script checks the original full-cohort OLS associations and six reported IVW estimates before writing. The comparative script checks the existing TSV if present. The pIVW analysis uses fresh matched draws and rounded noise SDs. Original-source acquisition remains distinct from this workflow; see dataset provenance.
+
+## Privacy and uncertainty reproduction
+
+The validated baseline for the domain-aware structured SSP implementation is
+`80b5b35`. Run individual modules from the repository root in the validated
+software environment. `run_all.sh --all` covers the main workflows only; it does
+not invoke the additional privacy studies below. Preserve the original output
+files and use an authorized reproduction copy. Several runners require existing
+prepared data and reference tables that are absent from the public checkout.
+
+### AR confidence sets and broad synthetic SSP
+
+```bash
+python -m synthetic.run_ar_confidence --reps 100
+python -m synthetic.run_ssp_comparison --pilot
+python -m synthetic.run_ssp_comparison --full
+```
+
+Local output directories:
+
+- `results/simulations/paper/ar_confidence/`
+- `results/simulations/paper/ssp_comparison/`
+
+The broad SSP study used symmetric bounds, 4,800 datasets and 6 million
+mechanism evaluations. The AR study performed 2.4 million inversions. These
+are separate evaluations; neither establishes exact SSP confidence intervals.
+
+### Real and semi-synthetic ACOT1 SSP
+
+The default bounds mode is symmetric. Explicitly set the mode to reproduce the
+intended configuration. The asymmetric mode uses sex in [0, 1] with five PCs
+in [-0.2, 0.2] and changes only the structured SSP calibration. The panel has
+729 participants, 3 instruments and 6 covariates. The sensitivity bounds are
+6.918959459340687 and 5.989323834958333, respectively, with 61 coordinates in
+both structured configurations. The comparison retains the original Huber and
+naive calibrations.
+
+```bash
+FEDMR_SSP_BOUNDS=symmetric python -m real_individual_data.run_acot1_ssp_comparison
+FEDMR_SSP_BOUNDS=asymmetric python -m real_individual_data.run_acot1_ssp_comparison
+FEDMR_SSP_BOUNDS=asymmetric python -m synthetic.run_acot1_semisynthetic --reps 2
+FEDMR_SSP_BOUNDS=symmetric python -m synthetic.run_acot1_semisynthetic --reps 100
+FEDMR_SSP_BOUNDS=asymmetric python -m synthetic.run_acot1_semisynthetic --reps 100
+```
+
+The real driver needs the retained selected-gene genotype matrix, aligned
+sample and site information, frozen gene/instrument/outcome records and
+reference results from the earlier workflow. The two-repetition semi-synthetic
+pilot does not write tables. Full runs in either mode refuse to overwrite
+existing target tables. Run in a reproduction copy with the required inputs
+and reference results but without the target output tables.
+
+Real output directories (5 million mechanism evaluations per mode):
+
+- `results/real_federated/paper_real_mr/ssp_comparison/`
+- `results/real_federated/paper_real_mr/ssp_comparison_asymmetric/`
+
+Each contains:
+
+- `Table_ACOT1_SSP_comparison.tsv`
+- `Table_ACOT1_SSP_covariance.tsv`
+- `Table_ACOT1_SSP_instruments.tsv`
+
+Semi-synthetic output directories (400 phenotype datasets and 500,000
+mechanism evaluations per mode):
+
+- `results/simulations/paper/acot1_semisynthetic/`
+- `results/simulations/paper/acot1_semisynthetic_asymmetric/`
+
+Each contains:
+
+- `Table_semisynthetic_nonprivate.tsv`
+- `Table_semisynthetic_repetitions.tsv`
+- `Table_semisynthetic_summary.tsv`
+- `Table_semisynthetic_targets.tsv`
+
+The original genomic outputs were retained; checksums confirmed that the
+seven original tables were not modified when generating the new results.
+These are paired evaluations, not independent biological replications.
+
+### Supporting synthetic studies
+
+The following fixed-configuration modules were consolidated into `synthetic/`:
+
+| Module | Historical seed | Purpose |
+|---|---:|---|
+| `asymmetric_utility_pilot` | 2032 | Symmetric versus asymmetric structured SSP, central and site noise |
+| `instrument_strength_pilot` | 2033 | Rare-instrument distortion and exploratory strength diagnostics |
+| `ssp_matched_comparison` | 2034 | Matched repeated, averaged and structured representations under two stabilization policies |
+
+```bash
+python -m synthetic.asymmetric_utility_pilot
+python -m synthetic.instrument_strength_pilot
+python -m synthetic.ssp_matched_comparison
+```
+
+The first two emit results to standard output. Capture these in new logs if
+reproducing. The matched comparator creates
+`results/simulations/paper/ssp_matched_comparison/ssp_matched_comparison.csv`
+using exclusive file creation. Do not rerun over the existing output.
+
+The local historical evidence is consolidated separately in
+`results/simulations/paper/ssp_additional_evaluation/`:
+
+- `asymmetric_sensitivity_audit.txt`
+- `asymmetric_utility_pilot.txt`
+- `instrument_strength_pilot.txt`
+- `ssp_matched_comparison.csv`
+- `ssp_matched_comparison.txt`
+- `SHA256SUMS.txt`
+
+Original logs/CSV were copied and checksum-verified. The historical runs used
+the development implementation. The integrated drivers passed syntax and
+signature checks and their underlying calculations passed 15 numerical
+compatibility configurations; a complete replay of the three integrated
+scripts has not been performed. The sensitivity audit is retained evidence,
+not a separate public runnable driver. Exploratory inference extensions are
+not part of the validated SSP inference pipeline.
+
+### Release and interpretation boundaries
+
+All repeated draws compare hypothetical alternative releases. The conditional
+prepared-record privacy assumptions do not cover raw-data preprocessing,
+selection or confidential diagnostics. Numerical stabilization and weak/rare
+instruments limit causal utility. The real-data comparisons use non-private
+reference estimates rather than known causal truth. Results and prepared
+inputs remain excluded from public Git tracking pending disclosure review.
