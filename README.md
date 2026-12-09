@@ -81,7 +81,7 @@ for dataset sources and execution details.
 
 ### Verified workflows
 
-- 177 automated Python tests passed.
+- 222 automated Python tests passed.
 - Non-private and comparative privacy smoke tests passed.
 - 22 core real-data regression tables matched.
 - Eight supplementary liver regression tables matched.
@@ -123,3 +123,131 @@ privacy or biological causality.
 
 - results/liver_colocalization/:
   Supplementary GTEx liver colocalization.
+
+## Extended privacy and uncertainty evaluation
+
+FedMR evaluates Huber-ridge output perturbation and
+Gaussian sufficient-statistic perturbation (SSP).
+
+Structured SSP avoids redundant statistics for covariates
+shared across genetic instruments.
+
+### Completed evaluations
+
+| Study | Scope |
+|---|---|
+| AR confidence sets | 2.4 million inversions |
+| Synthetic SSP | 4800 datasets, 6 million evaluations |
+| Real ACOT1 SSP | 5 million evaluations |
+| Semi-synthetic ACOT1 | 400 datasets, 500000 evaluations |
+| Automated tests | 222 passed |
+
+### Reproduction commands
+
+Run from the repository root in the validated environment.
+
+    python -m pytest tests -q
+
+    python -m synthetic.run_ar_confidence --reps 100
+
+    python -m synthetic.run_ssp_comparison --pilot
+
+    python -m synthetic.run_ssp_comparison --full
+
+    python -m real_individual_data.run_acot1_ssp_comparison
+
+    python -m synthetic.run_acot1_semisynthetic --reps 2
+
+    python -m synthetic.run_acot1_semisynthetic --reps 100
+
+These experiments require retained baseline tables and
+prepared genomic inputs.
+
+Use a separate working copy for reproduction to preserve
+existing publication results.
+
+### Extended result directories
+
+- results/simulations/paper/ar_confidence/
+- results/simulations/paper/ssp_comparison/
+- results/real_federated/paper_real_mr/ssp_comparison/
+- results/simulations/paper/acot1_semisynthetic/
+
+Generated result tables are retained locally and are not
+included in the source-only public repository.
+
+### Additional implementation files
+
+- privacy/ar_confidence.py
+- privacy/structured_ssp.py
+- synthetic/run_ar_confidence.py
+- synthetic/run_ssp_comparison.py
+- synthetic/run_acot1_semisynthetic.py
+- real_individual_data/run_acot1_ssp_comparison.py
+- tests/test_ar_confidence.py
+- tests/test_structured_ssp.py
+
+### Privacy assumptions
+
+The privacy guarantee concerns bounded prepared records
+under fixed-size replace-one adjacency.
+
+The instrument panel, preprocessing bounds, site membership
+and sample sizes are treated as fixed.
+
+Huber output perturbation and central SSP require a
+trusted coordinator.
+
+Site-noise SSP independently perturbs local sufficient
+statistics before aggregation.
+
+Parallel composition applies under fixed disjoint
+participant membership. Independent noise from K sites
+increases aggregate noise standard deviation by sqrt(K).
+
+The implementation simulates site-local computations.
+It does not implement a deployed network protocol or
+secure multiparty computation.
+
+Instrument selection, cohort-dependent preprocessing
+and confidential diagnostics remain outside the stated
+privacy guarantee.
+
+Repeated Monte Carlo evaluations are research simulations,
+not operational private releases.
+
+### Statistical limitations
+
+The AR solver represents bounded, disconnected, unbounded
+and empty confidence sets.
+
+Numerical confidence-set inversion does not establish
+exact inferential validity under Huber-ridge estimation
+and approximate sampling variance.
+
+SSP is evaluated as a point-estimation mechanism.
+SSP-specific confidence intervals are not validated.
+
+Structured central SSP improves strong-instrument MR
+utility in many tested settings.
+
+Site-level perturbation reduces coordinator trust
+requirements but increases aggregate privacy noise.
+
+Weak instruments remain problematic. The always-zero
+estimator provides a reference for detecting apparent
+utility improvements caused by shrinkage toward zero.
+
+Eigenvalue stabilization may substantially distort
+rare-instrument associations.
+
+The semi-synthetic study uses fixed real ACOT1 genotypes
+and covariates with independently simulated phenotypes.
+It is not an independent biological cohort validation.
+
+The real ACOT1 analysis evaluates distortion relative
+to non-private estimates, not known causal truth.
+
+The exploratory liver colocalization analysis does not
+support a shared causal variant under the evaluated
+model and priors.
