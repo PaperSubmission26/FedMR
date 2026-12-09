@@ -28,7 +28,11 @@ from real_individual_data import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results/simulations/paper/acot1_semisynthetic"
+OUT = ROOT / "results/simulations/paper" / (
+    "acot1_semisynthetic_asymmetric"
+    if real.SSP_BOUNDS_MODE == "asymmetric"
+    else "acot1_semisynthetic"
+)
 
 SEED = 20261209
 DRAWS = 50
@@ -257,7 +261,8 @@ def run(reps):
             )
         ),
         "Structured": ssp.joint_sensitivity(
-            real.M, real.BOUNDS, real.CY
+            real.M, real.BOUNDS, real.CY,
+            cov_lower=real.SSP_COV_LOWER
         ),
     }
 
@@ -422,7 +427,8 @@ def run(reps):
 
             structured = [
                 ssp.site_statistics(
-                    *site, real.BOUNDS, real.CY
+                    *site, real.BOUNDS, real.CY,
+                    cov_lower=real.SSP_COV_LOWER
                 )
                 for site in sim_sites
             ]

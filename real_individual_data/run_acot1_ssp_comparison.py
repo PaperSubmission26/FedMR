@@ -8,6 +8,7 @@ harmonization remain outside the conditional privacy guarantee.
 """
 
 from pathlib import Path
+import os
 
 import numpy as np
 import pandas as pd
@@ -28,7 +29,18 @@ RESULTS = (
     ROOT / "results/real_federated/paper_real_mr"
 )
 
-OUT = RESULTS / "ssp_comparison"
+SSP_BOUNDS_MODE = os.environ.get(
+    "FEDMR_SSP_BOUNDS", "symmetric"
+)
+
+if SSP_BOUNDS_MODE not in {"symmetric", "asymmetric"}:
+    raise ValueError("Invalid FEDMR_SSP_BOUNDS")
+
+OUT = RESULTS / (
+    "ssp_comparison_asymmetric"
+    if SSP_BOUNDS_MODE == "asymmetric"
+    else "ssp_comparison"
+)
 
 N = 729
 M = 3
@@ -39,6 +51,16 @@ BETA_SCALE = 1.5
 BOUNDS = np.array([
     1.0, 0.2, 0.2, 0.2, 0.2, 0.2
 ])
+
+LOWER_BOUNDS = np.array([
+    0.0, -0.2, -0.2, -0.2, -0.2, -0.2
+])
+
+SSP_COV_LOWER = (
+    LOWER_BOUNDS
+    if SSP_BOUNDS_MODE == "asymmetric"
+    else None
+)
 
 CY = 1.0
 CX = np.sqrt(3.2)
@@ -553,7 +575,8 @@ def main():
 
     structured = [
         ssp.site_statistics(
-            *site, BOUNDS, CY
+            *site, BOUNDS, CY,
+            cov_lower=SSP_COV_LOWER
         )
         for site in sites
     ]
@@ -600,7 +623,8 @@ def main():
     )
 
     sens_structured = ssp.joint_sensitivity(
-        M, BOUNDS, CY
+        M, BOUNDS, CY,
+        cov_lower=SSP_COV_LOWER
     )
 
     sens_huber = huber_sensitivity(

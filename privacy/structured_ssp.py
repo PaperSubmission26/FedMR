@@ -5,7 +5,7 @@ Privacy assumptions:
     Replace-one adjacency within a single site.
     Common ordered participants across the instrument panel.
     Genotypes bounded in [0, 1].
-    Public symmetric covariate and expression bounds.
+    Public covariate intervals and symmetric expression bounds.
     One jointly calibrated Gaussian release per site.
 
 The guarantee concerns bounded prepared records, not raw genomic
@@ -59,8 +59,123 @@ def message_size(p, m):
     )
 
 
-def coordinate_ranges(m, cov_bounds, cy=1.0):
+
+def _covariate_domain(cov_bounds, cy, cov_lower=None):
+    """Validate fixed public lower and upper bounds."""
+
+    if cov_lower is None:
+        upper, cy = _bounds(cov_bounds, cy)
+        return -upper, upper, cy
+
+    upper = np.asarray(cov_bounds, dtype=float)
+    lower = np.asarray(cov_lower, dtype=float)
+    cy = float(cy)
+
+    if lower.ndim != 1 or upper.ndim != 1:
+        raise ValueError("bounds must be one-dimensional")
+
+    if lower.shape != upper.shape:
+        raise ValueError("incompatible covariate bounds")
+
+    if not np.all(np.isfinite(lower)):
+        raise ValueError("nonfinite lower bounds")
+
+    if not np.all(np.isfinite(upper)):
+        raise ValueError("nonfinite upper bounds")
+
+    if np.any(lower > upper):
+        raise ValueError("lower bound exceeds upper bound")
+
+    if not np.isfinite(cy) or cy <= 0:
+        raise ValueError("invalid expression bound")
+
+    return lower, upper, cy
+
+
+def _interval_product_range(a, b, c, d):
+    values = np.array([a*c, a*d, b*c, b*d])
+    return float(values.max() - values.min())
+
+
+def _interval_square_range(a, b):
+    maximum = max(a*a, b*b)
+    minimum = (
+        0.0 if a <= 0 <= b
+        else min(a*a, b*b)
+    )
+    return maximum - minimum
+
+
+def _asymmetric_coordinate_ranges(
+    m, cov_bounds, cy, cov_lower
+):
+    lower, upper, cy = _covariate_domain(
+        cov_bounds, cy, cov_lower
+    )
+
+    p, m = _dimensions(len(upper), m)
+
+    gram_ranges = []
+
+    for i in range(p):
+        for j in range(i, p):
+
+            if i == j:
+                value = _interval_square_range(
+                    lower[i], upper[i]
+                )
+            else:
+                value = _interval_product_range(
+                    lower[i], upper[i],
+                    lower[j], upper[j]
+                )
+
+            gram_ranges.append(value)
+
+    phenotype_ranges = [
+        _interval_product_range(a, b, -cy, cy)
+        for a, b in zip(lower, upper)
+    ]
+
+    genotype_ranges = [
+        _interval_product_range(a, b, 0.0, 1.0)
+        for a, b in zip(lower, upper)
+    ]
+
+    shared = np.concatenate([
+        upper - lower,
+        gram_ranges,
+        [2.0 * cy],
+        phenotype_ranges
+    ])
+
+    specific = np.concatenate([
+        [1.0, 1.0],
+        genotype_ranges,
+        [2.0 * cy]
+    ])
+
+    ranges = np.concatenate([
+        shared,
+        np.tile(specific, m)
+    ])
+
+    if len(ranges) != message_size(p, m):
+        raise ArithmeticError("invalid coordinate count")
+
+    if not np.all(np.isfinite(ranges)):
+        raise ValueError("nonfinite coordinate ranges")
+
+    return ranges
+
+
+def coordinate_ranges(m, cov_bounds, cy=1.0, *, cov_lower=None):
     """Public upper bounds on coordinate-wise record differences."""
+
+    if cov_lower is not None:
+        return _asymmetric_coordinate_ranges(
+            m, cov_bounds, cy, cov_lower
+        )
 
     C, cy = _bounds(cov_bounds, cy)
     p, m = _dimensions(len(C), m)
@@ -96,17 +211,17 @@ def coordinate_ranges(m, cov_bounds, cy=1.0):
     return ranges
 
 
-def joint_sensitivity(m, cov_bounds, cy=1.0):
+def joint_sensitivity(m, cov_bounds, cy=1.0, *, cov_lower=None):
     """Conservative L2 replace-one sensitivity."""
 
     ranges = coordinate_ranges(
-        m, cov_bounds, cy
+        m, cov_bounds, cy, cov_lower=cov_lower
     )
 
     return float(np.linalg.norm(ranges))
 
 
-def site_statistics(G, C, y, cov_bounds, cy=1.0):
+def site_statistics(G, C, y, cov_bounds, cy=1.0, *, cov_lower=None):
     """Construct nonredundant statistics at one site.
 
     G: (n, m) prepared genotype matrix.
@@ -119,7 +234,9 @@ def site_statistics(G, C, y, cov_bounds, cy=1.0):
     must not be exposed as additional private releases.
     """
 
-    bounds, cy = _bounds(cov_bounds, cy)
+    lower, bounds, cy = _covariate_domain(
+        cov_bounds, cy, cov_lower
+    )
 
     G = np.asarray(G, dtype=float)
     C = np.asarray(C, dtype=float)
@@ -146,7 +263,8 @@ def site_statistics(G, C, y, cov_bounds, cy=1.0):
     if np.any(G < 0) or np.any(G > 1):
         raise ValueError("genotypes outside [0, 1]")
 
-    if np.any(np.abs(C) > bounds[None, :]):
+    if (np.any(C < lower[None, :])
+            or np.any(C > bounds[None, :])):
         raise ValueError("covariates outside public bounds")
 
     if np.any(np.abs(y) > cy):
@@ -266,12 +384,13 @@ def reconstruct(vector, n, p, m):
 
 
 def gaussian_sigma(
-    epsilon, delta, m, cov_bounds, cy=1.0
+    epsilon, delta, m, cov_bounds, cy=1.0,
+    *, cov_lower=None
 ):
     """Analytical Gaussian calibration for the entire panel."""
 
     sensitivity = joint_sensitivity(
-        m, cov_bounds, cy
+        m, cov_bounds, cy, cov_lower=cov_lower
     )
 
     return calibrate_sigma(
@@ -303,7 +422,8 @@ def perturb_statistics(vector, sigma, rng):
 def private_site_message(
     G, C, y,
     cov_bounds, cy,
-    epsilon, delta, rng
+    epsilon, delta, rng,
+    *, cov_lower=None
 ):
     """Release one independently privatized site message.
 
@@ -315,12 +435,14 @@ def private_site_message(
     """
 
     vector = site_statistics(
-        G, C, y, cov_bounds, cy
+        G, C, y, cov_bounds, cy,
+        cov_lower=cov_lower
     )
 
     sigma = gaussian_sigma(
         epsilon, delta,
-        G.shape[1], cov_bounds, cy
+        G.shape[1], cov_bounds, cy,
+        cov_lower=cov_lower
     )
 
     return perturb_statistics(
