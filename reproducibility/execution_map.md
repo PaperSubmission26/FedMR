@@ -21,6 +21,8 @@ PYTHONDONTWRITEBYTECODE=1 python -m pytest -q
 
 At the validated code baseline `80b5b35`, the reported test suite passed 248 tests. The 15 numerical compatibility configurations were separate development checks, not additional pytest cases.
 
+Following AdaSSP integration, the expanded test suite passed 272 tests, comprising 248 existing tests and 24 additional AdaSSP tests.
+
 ## 2. Real individual-level correctness benchmark: EIF2S1
 
 Five-site correctness:
@@ -269,6 +271,46 @@ Local output directories:
 The broad SSP study used symmetric bounds, 4,800 datasets and 6 million
 mechanism evaluations. The AR study performed 2.4 million inversions. These
 are separate evaluations; neither establishes exact SSP confidence intervals.
+
+### Expanded synthetic SSP comparison with AdaSSP
+
+The existing synthetic SSP runner supports an optional central
+workload-calibrated AdaSSP comparator.
+
+```bash
+python -m synthetic.run_ssp_comparison --pilot --include-adassp
+python -m synthetic.run_ssp_comparison --full --include-adassp
+```
+
+The expanded comparison retains the original symmetric-bound
+simulation grid and evaluates six methods across 4,800 independent
+datasets, producing 7.2 million mechanism evaluations.
+
+The runner requires the retained historical Huber repetitions table:
+
+- `results/simulations/paper/privacy_comparative/Table_privacy_comparative_repetitions.tsv`
+
+Full output directory:
+
+- `results/simulations/paper/ssp_comparison/with_adassp/`
+
+Output tables:
+
+- `Table_SSP_comparison_repetitions.tsv`
+- `Table_SSP_comparison_summary.tsv`
+
+Pilot mode writes no result tables. Full mode refuses to overwrite
+existing target tables. The original five-method results are retained.
+
+The comparator is an independently implemented adaptation of
+Wang's AdaSSP (2018), using bounded replace-one adjacency,
+joint workload calibration and adaptive ridge regularization.
+It is not an exact reproduction of the published implementation.
+
+The expanded full comparison passed the OLS reconstruction and
+historical Huber reproduction checks. No invalid MR estimates
+were recorded. These simulations compare hypothetical alternative
+private releases rather than simultaneous operational releases.
 
 ### Real and semi-synthetic ACOT1 SSP
 

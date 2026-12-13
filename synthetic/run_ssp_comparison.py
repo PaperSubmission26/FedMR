@@ -16,6 +16,7 @@ from privacy.huber_dp import calibrate_sigma
 from privacy.huber_dp import joint_sensitivity as huber_sensitivity
 
 from privacy import structured_ssp as ssp
+from privacy.adassp import fit_adassp, noise_scales
 from synthetic import run_simulation_huber_privacy as sim
 
 
@@ -234,7 +235,8 @@ def site_noise_draws(messages, sigma, seed):
     return total
 
 
-def run_comparison(pilot):
+def run_comparison(pilot, include_adassp=False):
+    methods = METHODS + (["AdaSSP_central"] if include_adassp else [])
     baseline = pd.read_csv(
         BASELINE, sep="\t"
     ).set_index([
@@ -422,6 +424,31 @@ def run_comparison(pilot):
                     **metrics,
                 ))
 
+                if include_adassp:
+                    # Independent stream: historical method draws are unchanged.
+                    rng_adassp = np.random.default_rng(
+                        seed + int(10000 * eps) + 810000000
+                    )
+                    theta, ridge, nonpositive = fit_adassp(
+                        An[0], bn[0], eps, sim.DELTA, DRAWS, rng_adassp
+                    )
+                    sa, sb, sl = noise_scales(eps, sim.DELTA, m)
+                    rows.append(dict(
+                        **base, method="AdaSSP_central",
+                        adassp_gram_sigma=sa,
+                        adassp_cross_sigma=sb,
+                        adassp_eigen_sigma=sl,
+                        adassp_mean_ridge=ridge.mean(),
+                        adassp_nonpositive_rate=nonpositive.mean(),
+                        statistic_coordinates=10 * m,
+                        site_payload_bytes=8 * K * len(naive),
+                        **evaluate(
+                            sim.BETA_SCALE * theta[..., 1],
+                            out.beta, out.se, panel.beta_gx, exp.beta,
+                            truth, ridge > 0,
+                        ),
+                    ))
+
                 mechanisms = [
                     (
                         "Naive",
@@ -536,7 +563,7 @@ def run_comparison(pilot):
 
     expected = (
         len(cells) * reps
-        * len(sim.EPS) * len(METHODS)
+        * len(sim.EPS) * len(methods)
     )
 
     assert len(result) == expected
@@ -547,7 +574,7 @@ def run_comparison(pilot):
 
     assert (
         result.groupby(KEYS).size()
-        == len(METHODS)
+        == len(methods)
     ).all()
 
     # Fail explicitly instead of silently interpreting
@@ -675,6 +702,14 @@ def summarize(result):
         ]:
 
             row[metric] = g[metric].mean()
+
+        for metric in [
+            "adassp_gram_sigma", "adassp_cross_sigma",
+            "adassp_eigen_sigma", "adassp_mean_ridge",
+            "adassp_nonpositive_rate",
+        ]:
+            if metric in g:
+                row[metric] = g[metric].mean()
 
         records.append(row)
 
@@ -849,13 +884,16 @@ def main():
         "--full", action="store_true"
     )
 
+    parser.add_argument("--include-adassp", action="store_true",
+                        help="Include central workload-calibrated AdaSSP adaptation")
     args = parser.parse_args()
+    output = OUT / "with_adassp" if args.include_adassp else OUT
 
     if args.full:
 
         targets = [
-            OUT / "Table_SSP_comparison_repetitions.tsv",
-            OUT / "Table_SSP_comparison_summary.tsv",
+            output / "Table_SSP_comparison_repetitions.tsv",
+            output / "Table_SSP_comparison_summary.tsv",
         ]
 
         if any(p.exists() for p in targets):
@@ -864,12 +902,14 @@ def main():
                 "refusing to overwrite them"
             )
 
-    result = run_comparison(args.pilot)
+    result = run_comparison(args.pilot, args.include_adassp)
 
     result, summary = summarize(result)
 
     expected_conditions = 300 if args.pilot else 1200
 
+    if args.include_adassp:
+        expected_conditions = expected_conditions * 6 // 5
     assert len(summary) == expected_conditions
 
     assert (
@@ -886,21 +926,21 @@ def main():
 
     if args.full:
 
-        OUT.mkdir(parents=True, exist_ok=True)
+        output.mkdir(parents=True, exist_ok=True)
 
         result.to_csv(
-            OUT / "Table_SSP_comparison_repetitions.tsv",
+            output / "Table_SSP_comparison_repetitions.tsv",
             sep="\t",
             index=False,
         )
 
         summary.to_csv(
-            OUT / "Table_SSP_comparison_summary.tsv",
+            output / "Table_SSP_comparison_summary.tsv",
             sep="\t",
             index=False,
         )
 
-        print("Results saved:", OUT.relative_to(ROOT))
+        print("Results saved:", output.relative_to(ROOT))
         print("\nSSP FULL COMPARISON PASSED")
 
     else:
